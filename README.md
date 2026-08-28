@@ -1,31 +1,53 @@
-# Generating transformation matrix T mod p
+# Generation of Invertible Row-Stochastic Matrices over Finite Fields
+This repository provides Python implementations for generating **invertible row-stochastic matrices over a finite field**, where the field is defined by a prime modulus `p`.
 
-This repository contains Python scripts for mathematical and statistical analysis, including density and cardinality plotting, invertible block operations, sampling with rejection, and triangular form computations. 
+Three generation approaches are included:
+-   **Rejection sampling** — generates row-stochastic matrices and
+    rejects singular ones.
+-   **Invertible-block construction** — constructs an invertible
+    row-stochastic matrix directly from an invertible submatrix.
+-   **Triangular construction** — generates invertible row-stochastic
+    matrices with an upper- or lower-triangular structure.
 
-## Project Structure
+The repository also contains scripts for analyzing and visualizing the
+**density and cardinality** of the considered matrix sets.
 
-- `cardinality_plot.py` — Plot cardinality-related data.
-- `density_plot.py` — Generate density plots.
-- `density_plot_refine.py` — Refined density plotting: Use this to generate figures in the paper.
-- `ivertible_block.py` — Operations on invertible blocks.
-- `sampling_rejection.py` — Sampling using rejection methods.
-- `triangular_form.py` — Triangular form computations.
-- `fig/` — Output figures and plots.
+## Files
+```text
+sampling_rejection.py     Rejection-sampling method
+invertible_block.py       Invertible-block construction
+triangular_form.py        Triangular construction
+density_plot.py           Density analysis and plots
+density_plot_refine.py    Refined density/cardinality plots
+cardinality_plot.py       Cardinality analysis and plots
+fig/                      Generated figures
+```
 
-## Requirements
-
-Install dependencies with:
-
+## Installation
+Install the required Python packages with:
 ```bash
 pip install -r requirements.txt
 ```
+The main dependencies are `numpy` and `matplotlib`.
 
 ## Usage
-
-Activate your virtual environment and run any script, for example:
-
+Each generation method, as well as the plotting scripts, can be run directly, for example:
 ```bash
-python density_plot_refine.py
+python sampling_rejection.py
+python density_plot.py
 ```
+The matrix dimension `N` and prime modulus `p` can be changed in the
+corresponding scripts.
 
-Copyright: (c) 2026 Farnaz Adib Yaghmaie / Linköping University
+## Notes
+-   `p` is assumed to be prime.
+-   All relevant operations are performed modulo `p`.
+-   The generated matrices are invertible, and their rows sum to `1`
+    modulo `p`.
+-   The triangular method generates only the triangular subset of the
+    considered matrices.
+
+## Authors
+Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*\
+Šimon Lehký, *Czech Technical University in Prague, Czech Republic*\
+Farnaz Adib Yaghmaie, *Linköping University, Sweden*
