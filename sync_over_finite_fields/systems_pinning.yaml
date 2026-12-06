@@ -1,0 +1,54 @@
+# ==============================================================================================
+#  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
+#  File         : systems_pinning.yaml
+#  Description  : Pinning-control systems with a leader, simulated by sync_over_finite_fields.py
+#                 with PROTOCOL = "pinning".
+#  Authors      : Kristian Hengster-Movric, Simon Lehky, Farnaz Adib Yaghmaie
+#  Copyright    : (c) 2026 Simon Lehky / Czech Technical University in Prague
+#  Year         : 2026
+#  Repository   : https://github.com/simonlehky/generating_T_modulo_p
+#  License      : Czech Technical University in Prague, Linkoping University,
+# ==============================================================================================
+
+# Each entry under "systems" is one system of N followers 1, ..., N and a leader, agent 0, with the
+# same dynamics. The leader is not controlled, x_0(k+1) = A x_0(k); follower i uses the states of
+# the followers it receives from and, if g_i != 0, the state of the leader. The script adds the
+# leader to the graph as one more node. Choose the system with SYSTEM at the bottom of the script;
+# the name must differ from the names in systems_leaderless.yaml. Fields:
+#
+#   description  short text printed in the report (optional)
+#   p            field characteristic (a prime); all entries are reduced modulo p
+#   A            n x n single-agent dynamics x(k+1) = A x(k) + B u(k), one list per row
+#   B            n x m input matrix, one list per row (a single input is a column: [[b1], [b2], ...])
+#   K            m x n cooperative feedback gain; A - BK must be nilpotent
+#   E            N x N follower graph: follower i uses the state of follower j iff E[i][j] != 0;
+#                E must be nilpotent
+#   G            N x N diagonal matrix of pinning gains: follower i uses the state of the leader
+#                iff G[i][i] != 0; E + G must be row-stochastic
+#   k_max        number of simulated steps
+#   seed         seed of the random initial state (optional, default 1)
+
+systems:
+
+  pin4:
+    description: agents of lls4, 4 followers on a nilpotent graph, the leader pins follower 4
+    p: 3
+    A:
+      - [0, 1, 0, 0]
+      - [0, 0, 1, 0]
+      - [0, 0, 0, 1]
+      - [1, 2, 0, 2]
+    B: [[0], [0], [0], [1]]
+    K: [[1, 2, 0, 2]]
+    E:
+      - [0, 1, 2, 1]
+      - [1, 0, 0, 0]
+      - [1, 0, 0, 0]
+      - [0, 0, 0, 0]
+    G:
+      - [0, 0, 0, 0]
+      - [0, 0, 0, 0]
+      - [0, 0, 0, 0]
+      - [0, 0, 0, 1]
+    k_max: 20
+    seed: 1

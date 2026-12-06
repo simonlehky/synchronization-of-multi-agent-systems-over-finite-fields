@@ -1,0 +1,143 @@
+# ==============================================================================================
+#  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
+#  File         : systems_leaderless.yaml
+#  Description  : Leaderless systems, simulated by sync_over_finite_fields.py with
+#                 PROTOCOL = "leaderless".
+#  Authors      : Kristian Hengster-Movric, Simon Lehky, Farnaz Adib Yaghmaie
+#  Copyright    : (c) 2026 Simon Lehky / Czech Technical University in Prague
+#  Year         : 2026
+#  Repository   : https://github.com/simonlehky/generating_T_modulo_p
+#  License      : Czech Technical University in Prague, Linkoping University,
+# ==============================================================================================
+
+# Each entry under "systems" is one system. Choose the one to simulate with SYSTEM at the bottom
+# of the script. The name is also used in the printed report and in the names of the saved files
+# (data/<name>.npz, fig/<name>_trajectories.pdf, fig/<name>_heatmaps.pdf), so it must differ from
+# the names in systems_pinning.yaml. Fields:
+#
+#   description  short text printed in the report (optional)
+#   p            field characteristic (a prime); all entries are reduced modulo p
+#   A            n x n single-agent dynamics x(k+1) = A x(k) + B u(k), one list per row
+#   B            n x m input matrix, one list per row (a single input is a column: [[b1], [b2], ...])
+#   K            m x n cooperative feedback gain; A - BK must be nilpotent
+#   E            N x N graph matrix: agent i uses the state of agent j iff E[i][j] != 0;
+#                E must be row-stochastic with the eigenvalues (1, 0, ..., 0)
+#   k_max        number of simulated steps
+#   seed         seed of the random initial state (optional, default 1)
+
+systems:
+
+  lls4:
+    description: 4 agents with 4 states
+    p: 3
+    A:
+      - [0, 1, 0, 0]
+      - [0, 0, 1, 0]
+      - [0, 0, 0, 1]
+      - [1, 2, 0, 2]
+    B: [[0], [0], [0], [1]]
+    K: [[1, 2, 0, 2]]
+    E:
+      - [1, 2, 0, 1]
+      - [2, 2, 1, 2]
+      - [2, 2, 1, 2]
+      - [0, 1, 0, 0]
+    k_max: 20
+    seed: 1
+
+  lls5_1:
+    description: 5 agents with 5 states, A, B and K without zeros, A^8 = I
+    p: 3
+    A:
+      - [2, 1, 1, 2, 2]
+      - [1, 2, 2, 1, 2]
+      - [2, 1, 2, 2, 2]
+      - [1, 1, 2, 1, 2]
+      - [1, 1, 2, 2, 2]
+    B: [[1], [2], [1], [2], [1]]
+    K: [[2, 1, 2, 2, 2]]
+    E:
+      - [0, 0, 2, 1, 1]
+      - [2, 0, 1, 0, 1]
+      - [0, 0, 2, 0, 2]
+      - [0, 2, 0, 2, 0]
+      - [0, 0, 2, 2, 0]
+    k_max: 32
+    seed: 1
+
+  lls5_2:
+    description: 5 agents with 5 states, A, B and K without zeros, A^6 = I, faster graph
+    p: 3
+    A:
+      - [2, 2, 1, 1, 1]
+      - [1, 1, 1, 2, 1]
+      - [2, 2, 1, 2, 2]
+      - [2, 1, 1, 1, 2]
+      - [1, 2, 2, 1, 2]
+    B: [[2], [1], [1], [2], [2]]
+    K: [[1, 1, 2, 2, 2]]
+    E:
+      - [0, 0, 0, 2, 2]
+      - [2, 0, 2, 0, 0]
+      - [2, 0, 2, 0, 0]
+      - [2, 0, 2, 0, 0]
+      - [0, 1, 1, 0, 2]
+    k_max: 32
+    seed: 2  # an initial state whose common trajectory has the full period 6
+
+  lls4_E5_1:
+    description: agents of lls4 (4 states) on the graph of lls5_1, 5 agents
+    p: 3
+    A:
+      - [0, 1, 0, 0]
+      - [0, 0, 1, 0]
+      - [0, 0, 0, 1]
+      - [1, 2, 0, 2]
+    B: [[0], [0], [0], [1]]
+    K: [[1, 2, 0, 2]]
+    E:
+      - [0, 0, 2, 1, 1]
+      - [2, 0, 1, 0, 1]
+      - [0, 0, 2, 0, 2]
+      - [0, 2, 0, 2, 0]
+      - [0, 0, 2, 2, 0]
+    k_max: 24
+    seed: 1
+
+  lls4_E5_2:
+    description: agents of lls4 (4 states) on the graph of lls5_2, 5 agents
+    p: 3
+    A:
+      - [0, 1, 0, 0]
+      - [0, 0, 1, 0]
+      - [0, 0, 0, 1]
+      - [1, 2, 0, 2]
+    B: [[0], [0], [0], [1]]
+    K: [[1, 2, 0, 2]]
+    E:
+      - [0, 0, 0, 2, 2]
+      - [2, 0, 2, 0, 0]
+      - [2, 0, 2, 0, 0]
+      - [2, 0, 2, 0, 0]
+      - [0, 1, 1, 0, 2]
+    k_max: 24
+    seed: 1
+
+  lls4_E5_3:
+    description: agents of lls4 (4 states) on a sparse graph with 7 edges, 5 agents
+    p: 3
+    A:
+      - [0, 1, 0, 0]
+      - [0, 0, 1, 0]
+      - [0, 0, 0, 1]
+      - [1, 2, 0, 2]
+    B: [[0], [0], [0], [1]]
+    K: [[1, 2, 0, 2]]
+    E:
+      - [0, 0, 1, 0, 0]
+      - [0, 0, 0, 1, 0]
+      - [0, 0, 0, 1, 0]
+      - [2, 0, 0, 1, 1]
+      - [0, 1, 0, 0, 0]
+    k_max: 24
+    seed: 1

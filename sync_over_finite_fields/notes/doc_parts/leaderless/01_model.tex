@@ -1,0 +1,18 @@
+% ---------------------------------------------------------------------- %
+% MODEL
+\section{Model} \label{sec:model} \noindent
+\begin{itemize}
+    \item \textbf{Field.} $\mathbb{F}_p = \{0, 1, \ldots, p-1\}$ with $p$ prime; all sums and products are taken modulo $p$.
+    \item \textbf{Agents.} $N$ identical agents with states $\bm{x}_i \in \mathbb{F}_p^n$ and inputs $\bm{u}_i \in \mathbb{F}_p^m$ run the distributed protocol
+    \begin{equation}
+        \label{eq:protocol}
+        \bm{x}_i(k+1) = \bm{A}\bm{x}_i(k) + \bm{B}\bm{u}_i(k), \qquad \bm{u}_i(k) = -\bm{K} \sum_{j=1}^{N} l_{ij}\, \bm{x}_j(k) = -\bm{K} \Big( \bm{x}_i(k) - \sum_{j=1}^{N} e_{ij}\, \bm{x}_j(k) \Big),
+    \end{equation}
+    with $\bm{A} \in \mathbb{F}_p^{n \times n}$, $\bm{B} \in \mathbb{F}_p^{n \times m}$ and $\bm{K} \in \mathbb{F}_p^{m \times n}$; agent $i$ uses only its own state and the states of the agents it receives information from.
+    \item \textbf{Graph.} The adjacency matrix $\bm{E} = [e_{ij}] \in \mathbb{F}_p^{N \times N}$ has $e_{ij} \neq 0$ if agent $i$ receives information from agent $j$, drawn as an arrow $j \to i$, and $\bm{L} = \bm{I}_N - \bm{E}$ is the finite-field Laplacian.
+    \item \textbf{Stacked closed loop.} With $\bm{x} = [\bm{x}_1^\top, \ldots, \bm{x}_N^\top]^\top$,
+    \begin{equation}
+        \label{eq:closed_loop}
+        \bm{x}(k+1) = \bm{M}\bm{x}(k), \qquad \bm{M} \coloneqq \bm{I}_N \otimes \bm{A} - \bm{L} \otimes \bm{B}\bm{K}.
+    \end{equation}
+\end{itemize}

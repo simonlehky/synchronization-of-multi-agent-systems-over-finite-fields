@@ -1,0 +1,17 @@
+% ---------------------------------------------------------------------- %
+% MODEL AND CONDITIONS
+\section{Model and Conditions} \label{sec:pin_model} \noindent
+\begin{itemize}
+    \item \textbf{Leader and followers.} $N$ followers with the agent dynamics of~\eqref{eq:protocol} and a leader, agent 0, with the same dynamics but no input, $\bm{x}_0(k+1) = \bm{A}\bm{x}_0(k)$. Follower $i$ uses the leader's state with the pinning gain $g_i \in \mathbb{F}_p$, nonzero if and only if follower $i$ has direct access to the leader:
+    \begin{equation}
+        \label{eq:pin_protocol}
+        \bm{u}_i(k) = -\bm{K} \Big( \sum_{j=1}^{N} l_{ij}\, \bm{x}_j(k) - g_i\, \bm{x}_0(k) \Big), \qquad \bm{L} = \bm{I}_N - \bm{E}, \qquad \bm{G} = \operatorname{diag}(g_1, \ldots, g_N),
+    \end{equation}
+    where $\bm{E}$ is the graph of the followers.
+    \item \textbf{Conditions.}
+    \begin{itemize}
+        \item (i') $\bm{E}$ is nilpotent, $P_{\bm{E}}(\lambda) = \lambda^N$, with index $\nu \leq N$, and $\bm{E} + \bm{G}$ is row-stochastic, so the pinning gains follow from the graph, $\bm{G}\bm{1}_N = (\bm{I}_N - \bm{E})\bm{1}_N$.
+        \item (ii) $\bm{A} - \bm{B}\bm{K}$ is nilpotent with index $\mu$, as in Chapter~\ref{ch:leaderless}.
+    \end{itemize}
+    \item \textbf{Result.} The errors $\bm{\delta}_i = \bm{x}_i - \bm{x}_0$ evolve as $\bm{\delta}(k+1) = (\bm{I}_N \otimes \bm{A} - \bm{L} \otimes \bm{B}\bm{K})\bm{\delta}(k)$, where all eigenvalues of $\bm{L}$ equal 1. All followers thus reach the leader, $\bm{x}_i(k) = \bm{x}_0(k)$ for all $i$ and all $k \geq k^\star$, with $k^\star \leq \nu\mu \leq Nn$.
+\end{itemize}

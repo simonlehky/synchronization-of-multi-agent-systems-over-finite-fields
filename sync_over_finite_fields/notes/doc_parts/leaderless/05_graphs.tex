@@ -1,0 +1,123 @@
+% ---------------------------------------------------------------------- %
+% COMMUNICATION GRAPHS
+\section{Communication Graphs} \label{sec:graphs} \noindent
+\begin{itemize}
+    \item Four graphs over $\mathbb{F}_3$ that satisfy (i) and are strongly connected (Fig.~\ref{fig:graphs}, Table~\ref{tab:graphs}).
+    \item $\mathcal{G}_4$ ($N = 4$): $\bm{w} = [2, 0, 0, 2]^\top$, \textit{i.e.}, $\bm{\alpha} = (\bm{x}_1 + \bm{x}_4)/2$, so agents 2 and 3, which have identical rows, have no influence on $\bm{\alpha}$ although the graph is strongly connected.
+    \item $\mathcal{G}_{5,1}$: all $w_i \neq 0$, no identical rows, and $\nu = N - 1 = 4$, the largest possible value.
+    \item $\mathcal{G}_{5,2}$: all $w_i \neq 0$ and $\nu = 3$; agents 2, 3 and 4 have identical rows.
+    \item $\mathcal{G}_{5,3}$: the sparsest graph, with 7 edges; all $w_i \neq 0$ and $\nu = 4$. It consists of two directed 3-cycles through agent 4, $1 \to 4 \to 3 \to 1$ and $4 \to 2 \to 5 \to 4$, and a self-loop at agent 4; agents 1, 2, 3 and 5 each receive from a single agent with weight 1.
+    \item $\mathcal{G}_{5,1}$ and $\mathcal{G}_{5,2}$ are the sparsest random strongly connected graphs found that satisfy (i) with all $w_i \neq 0$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.235\textwidth}
+        \centering
+        \begin{tikzpicture}[agent/.style={circle, draw, minimum size=5.5mm, inner sep=0pt, font=\small}, w1/.style={-{Stealth[length=1.8mm]}, semithick}, w2/.style={-{Stealth[length=1.8mm]}, semithick, densely dashed}]
+            \node[agent] (E41) at (0.000, 1.150) {1};
+            \node[agent] (E42) at (1.150, 0.000) {2};
+            \node[agent] (E43) at (0.000, -1.150) {3};
+            \node[agent] (E44) at (-1.150, -0.000) {4};
+            \draw[w1] (E41) to[out=120, in=60, looseness=6] (E41);
+            \draw[w2] (E42) to[bend left=18] (E41);
+            \draw[w1] (E44) -- (E41);
+            \draw[w2] (E41) to[bend left=18] (E42);
+            \draw[w2] (E42) to[out=30, in=-30, looseness=6] (E42);
+            \draw[w1] (E43) to[bend left=18] (E42);
+            \draw[w2] (E44) to[bend left=18] (E42);
+            \draw[w2] (E41) -- (E43);
+            \draw[w2] (E42) to[bend left=18] (E43);
+            \draw[w1] (E43) to[out=-60, in=-120, looseness=6] (E43);
+            \draw[w2] (E44) -- (E43);
+            \draw[w1] (E42) to[bend left=18] (E44);
+        \end{tikzpicture}
+        \caption{$\mathcal{G}_{4}$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.235\textwidth}
+        \centering
+        \begin{tikzpicture}[agent/.style={circle, draw, minimum size=5.5mm, inner sep=0pt, font=\small}, w1/.style={-{Stealth[length=1.8mm]}, semithick}, w2/.style={-{Stealth[length=1.8mm]}, semithick, densely dashed}]
+            \node[agent] (E511) at (0.000, 1.150) {1};
+            \node[agent] (E512) at (1.094, 0.355) {2};
+            \node[agent] (E513) at (0.676, -0.930) {3};
+            \node[agent] (E514) at (-0.676, -0.930) {4};
+            \node[agent] (E515) at (-1.094, 0.355) {5};
+            \draw[w2] (E513) -- (E511);
+            \draw[w1] (E514) -- (E511);
+            \draw[w1] (E515) -- (E511);
+            \draw[w2] (E511) -- (E512);
+            \draw[w1] (E513) -- (E512);
+            \draw[w1] (E515) -- (E512);
+            \draw[w2] (E513) to[out=-24, in=-84, looseness=6] (E513);
+            \draw[w2] (E515) to[bend left=18] (E513);
+            \draw[w2] (E512) -- (E514);
+            \draw[w2] (E514) to[out=-96, in=-156, looseness=6] (E514);
+            \draw[w2] (E513) to[bend left=18] (E515);
+            \draw[w2] (E514) -- (E515);
+        \end{tikzpicture}
+        \caption{$\mathcal{G}_{5,1}$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.235\textwidth}
+        \centering
+        \begin{tikzpicture}[agent/.style={circle, draw, minimum size=5.5mm, inner sep=0pt, font=\small}, w1/.style={-{Stealth[length=1.8mm]}, semithick}, w2/.style={-{Stealth[length=1.8mm]}, semithick, densely dashed}]
+            \node[agent] (E521) at (0.000, 1.150) {1};
+            \node[agent] (E522) at (1.094, 0.355) {2};
+            \node[agent] (E523) at (0.676, -0.930) {3};
+            \node[agent] (E524) at (-0.676, -0.930) {4};
+            \node[agent] (E525) at (-1.094, 0.355) {5};
+            \draw[w2] (E524) to[bend left=18] (E521);
+            \draw[w2] (E525) -- (E521);
+            \draw[w2] (E521) -- (E522);
+            \draw[w2] (E523) -- (E522);
+            \draw[w2] (E521) -- (E523);
+            \draw[w2] (E523) to[out=-24, in=-84, looseness=6] (E523);
+            \draw[w2] (E521) to[bend left=18] (E524);
+            \draw[w2] (E523) -- (E524);
+            \draw[w1] (E522) -- (E525);
+            \draw[w1] (E523) -- (E525);
+            \draw[w2] (E525) to[out=-168, in=-228, looseness=6] (E525);
+        \end{tikzpicture}
+        \caption{$\mathcal{G}_{5,2}$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.235\textwidth}
+        \centering
+        \begin{tikzpicture}[agent/.style={circle, draw, minimum size=5.5mm, inner sep=0pt, font=\small}, w1/.style={-{Stealth[length=1.8mm]}, semithick}, w2/.style={-{Stealth[length=1.8mm]}, semithick, densely dashed}]
+            \node[agent] (E531) at (0.000, 1.150) {1};
+            \node[agent] (E532) at (1.094, 0.355) {2};
+            \node[agent] (E533) at (0.676, -0.930) {3};
+            \node[agent] (E534) at (-0.676, -0.930) {4};
+            \node[agent] (E535) at (-1.094, 0.355) {5};
+            \draw[w1] (E533) -- (E531);
+            \draw[w1] (E534) -- (E532);
+            \draw[w1] (E534) -- (E533);
+            \draw[w2] (E531) -- (E534);
+            \draw[w1] (E534) to[out=-96, in=-156, looseness=6] (E534);
+            \draw[w1] (E535) -- (E534);
+            \draw[w1] (E532) -- (E535);
+        \end{tikzpicture}
+        \caption{$\mathcal{G}_{5,3}$}
+    \end{subfigure}
+    \caption{The communication graphs; an arrow $j \to i$ means that agent $i$ receives information from agent $j$, \textit{i.e.}, $e_{ij} \neq 0$; solid arrows have $e_{ij} = 1$, dashed arrows $e_{ij} = 2$.}
+    \label{fig:graphs}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Graph matrices over $\mathbb{F}_3$ and their properties.}
+    \label{tab:graphs}
+    \small
+    \setlength{\arraycolsep}{3pt}
+    \begin{tabular}{@{} l c c c c c c @{}}
+        \toprule
+        Graph & $\bm{E}$ & Edges (loops) & $\bm{w}^\top$ & $\nu$ & Shortest cycle through agent $1, \ldots, N$ & Identical rows \\
+        \midrule
+        $\mathcal{G}_4$ & $\begin{bmatrix} 1 & 2 & 0 & 1 \\ 2 & 2 & 1 & 2 \\ 2 & 2 & 1 & 2 \\ 0 & 1 & 0 & 0 \end{bmatrix}$ & 12 (3) & $[2, 0, 0, 2]$ & 3 & 1, 1, 1, 2 & agents 2, 3 \\ \addlinespace[6pt]
+        $\mathcal{G}_{5,1}$ & $\begin{bmatrix} 0 & 0 & 2 & 1 & 1 \\ 2 & 0 & 1 & 0 & 1 \\ 0 & 0 & 2 & 0 & 2 \\ 0 & 2 & 0 & 2 & 0 \\ 0 & 0 & 2 & 2 & 0 \end{bmatrix}$ & 12 (2) & $[1, 2, 1, 1, 2]$ & 4 & 3, 3, 1, 1, 2 & -- \\ \addlinespace[6pt]
+        $\mathcal{G}_{5,2}$ & $\begin{bmatrix} 0 & 0 & 0 & 2 & 2 \\ 2 & 0 & 2 & 0 & 0 \\ 2 & 0 & 2 & 0 & 0 \\ 2 & 0 & 2 & 0 & 0 \\ 0 & 1 & 1 & 0 & 2 \end{bmatrix}$ & 11 (2) & $[1, 1, 2, 2, 1]$ & 3 & 2, 3, 1, 2, 1 & agents 2, 3, 4 \\ \addlinespace[6pt]
+        $\mathcal{G}_{5,3}$ & $\begin{bmatrix} 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 & 0 \\ 2 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 0 & 0 \end{bmatrix}$ & 7 (1) & $[2, 1, 2, 1, 1]$ & 4 & 3, 3, 3, 1, 3 & agents 2, 3 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

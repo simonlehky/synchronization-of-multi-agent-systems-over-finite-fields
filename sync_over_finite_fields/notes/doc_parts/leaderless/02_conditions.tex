@@ -1,0 +1,39 @@
+% ---------------------------------------------------------------------- %
+% SYNCHRONIZATION CONDITIONS
+\section{Synchronization Conditions} \label{sec:conditions} \noindent
+\begin{itemize}
+    \item \textbf{Conditions.}
+    \begin{itemize}
+        \item (i) $\bm{E}$ is row-stochastic, $\bm{E}\bm{1}_N = \bm{1}_N$, with $P_{\bm{E}}(\lambda) = (\lambda - 1)\lambda^{N-1}$; its left eigenvector for the eigenvalue 1 is normalized as $\bm{w}^\top\bm{E} = \bm{w}^\top$, $\bm{w}^\top\bm{1}_N = 1$.
+        \item (ii) $\bm{A} - \bm{B}\bm{K}$ is nilpotent with index $\mu \leq n$, \textit{i.e.}, $(\bm{A} - \bm{B}\bm{K})^{\mu} = \bm{0}$ and $(\bm{A} - \bm{B}\bm{K})^{\mu-1} \neq \bm{0}$.
+    \end{itemize}
+    \item \textbf{Result.} For every initial state, all agents reach the common trajectory
+    \begin{equation}
+        \label{eq:alpha}
+        \bm{\alpha}(k) \coloneqq \sum_{i=1}^{N} w_i\, \bm{x}_i(k), \qquad \bm{\alpha}(k+1) = \bm{A}\bm{\alpha}(k),
+    \end{equation}
+    \textit{i.e.}, $\bm{x}_i(k) = \bm{\alpha}(k)$ for all $i$ and all $k \geq k^\star$, where $k^\star \leq \nu\mu \leq (N-1)n$ with $\nu$ defined below.
+    \item \textbf{Consensus weights.} Under (i), $\bm{E}^k = \bm{1}_N\bm{w}^\top$ for all $k \geq \nu$, where $\nu \leq N-1$ is the nilpotency index of $\bm{E}$ on the eigenvalue 0; conversely, (i) holds if $\bm{E}\bm{1}_N = \bm{1}_N$ and all rows of $\bm{E}^{N-1}$ coincide.
+    \begin{itemize}
+        \item The simulation multiplies $\bm{E}$ by itself until all rows coincide: the common row is $\bm{w}^\top$ and the number of factors is $\nu$, so no linear system has to be solved over $\mathbb{F}_p$.
+        \item Over $\mathbb{F}_p$, weights can cancel: $w_i = 0$ is possible even in a strongly connected graph, and then agent $i$ has no influence on $\bm{\alpha}$.
+    \end{itemize}
+    \item \textbf{Invariance of $\bm{\alpha}$.} From $\bm{w}^\top\bm{L} = \bm{0}^\top$, $(\bm{w}^\top \otimes \bm{I}_n)\bm{M} = \bm{w}^\top \otimes \bm{A}$, hence $\bm{\alpha}(k+1) = \bm{A}\bm{\alpha}(k)$ for every graph satisfying (i).
+    \item \textbf{Error and worst case.}
+    \begin{itemize}
+        \item The error $\bm{\varepsilon} = (\bm{I}_{Nn} - \bm{\Pi})\bm{x}$ with $\bm{\Pi} = \bm{1}_N\bm{w}^\top \otimes \bm{I}_n$ has the blocks $\bm{\varepsilon}_i = \bm{x}_i - \bm{\alpha}$; as $\bm{\Pi}$ commutes with $\bm{M}$, $\bm{\varepsilon}(k) = \bm{M}^k(\bm{I}_{Nn} - \bm{\Pi})\bm{x}(0)$.
+        \item The number of steps that suffices for every initial state is therefore
+        \begin{equation}
+            \label{eq:worst_case}
+            k^\star = \min\{k \geq 0 : \bm{M}^{k}(\bm{I}_{Nn} - \bm{\Pi}) = \bm{0}\} \leq \nu\mu,
+        \end{equation}
+        where the bound holds because the error dynamics are block-triangular in a Jordan basis of $\bm{E}$, with chains of at most $\nu$ diagonal blocks $\bm{A} - \bm{B}\bm{K}$.
+        \item The size of $\bm{\varepsilon}(k)$ is its Hamming weight $\norm{\bm{\varepsilon}(k)}_0$, the number of nonzero entries, as $\mathbb{F}_p$ has no norm; it need not decrease monotonically.
+    \end{itemize}
+    \item \textbf{Two local identities} (explaining the order in which agents synchronize).
+    \begin{itemize}
+        \item Agents $i$ and $j$ with identical rows of $\bm{E}$: $\bm{x}_i - \bm{x}_j$ evolves with $\bm{A} - \bm{B}\bm{K}$ alone, so they agree after at most $\mu$ steps.
+        \item Agent $i$ receiving only from agent $j$, with $e_{ij} = 1$: $\bm{\varepsilon}_i(k+1) = (\bm{A} - \bm{B}\bm{K})\bm{\varepsilon}_i(k) + \bm{B}\bm{K}\bm{\varepsilon}_j(k)$, so agent $i$ reaches $\bm{\alpha}$ at most $\mu$ steps after agent $j$.
+    \end{itemize}
+    \item \textbf{Nontrivial synchronization.} For invertible $\bm{A}$, $\bm{\alpha}(k) \neq \bm{0}$ for all $k$ if and only if $\bm{\alpha}(0) \neq \bm{0}$, and $\bm{\alpha}$ is periodic with a period dividing $\operatorname{ord}(\bm{A}) = \min\{T \geq 1 : \bm{A}^T = \bm{I}_n\}$.
+\end{itemize}

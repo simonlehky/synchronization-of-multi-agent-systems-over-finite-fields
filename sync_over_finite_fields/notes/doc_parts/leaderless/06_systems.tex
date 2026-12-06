@@ -1,0 +1,93 @@
+% ---------------------------------------------------------------------- %
+% SIMULATED SYSTEMS
+\section{Simulated Systems} \label{sec:systems} \noindent
+\begin{itemize}
+    \item Each system combines an agent model with a graph (Table~\ref{tab:systems}); as (i) concerns only the graph and (ii) only the agent, every combination synchronizes.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Simulated systems (\texttt{lls}: leaderless synchronization); $k^\star$ is the worst case over all initial states~\eqref{eq:worst_case}, $k_{\mathrm{sync}}$ the first step of agreement in the simulated run.}
+    \label{tab:systems}
+    \small
+    \begin{tabular}{@{} l c c c c c c c c c c @{}}
+        \toprule
+        System & Agent & Graph & $N$ & $n$ & $k_{\max}$ & Seed & $\nu$ & $\mu$ & $k^\star$ & $k_{\mathrm{sync}}$, period of $\bm{\alpha}$ \\
+        \midrule
+        \texttt{lls4} & $\Sigma_4$ & $\mathcal{G}_4$ & 4 & 4 & 20 & 1 & 3 & 4 & 12 & 12, 4 \\
+        \texttt{lls5\_1} & $\Sigma_{5,1}$ & $\mathcal{G}_{5,1}$ & 5 & 5 & 32 & 1 & 4 & 5 & 20 & 20, 8 \\
+        \texttt{lls5\_2} & $\Sigma_{5,2}$ & $\mathcal{G}_{5,2}$ & 5 & 5 & 32 & 2 & 3 & 5 & 15 & 15, 6 \\
+        \texttt{lls4\_E5\_1} & $\Sigma_4$ & $\mathcal{G}_{5,1}$ & 5 & 4 & 24 & 1 & 4 & 4 & 16 & 15, 8 \\
+        \texttt{lls4\_E5\_2} & $\Sigma_4$ & $\mathcal{G}_{5,2}$ & 5 & 4 & 24 & 1 & 3 & 4 & 12 & 12, 8 \\
+        \texttt{lls4\_E5\_3} & $\Sigma_4$ & $\mathcal{G}_{5,3}$ & 5 & 4 & 24 & 1 & 4 & 4 & 16 & 16, 8 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------- %
+% INITIAL STATES
+\needspace{6\baselineskip}
+\section{Initial States} \label{sec:initial} \noindent
+\begin{itemize}
+    \item The initial states (Table~\ref{tab:initial}) are random, drawn from the seed of the system (Section~\ref{sec:simulation}, step 3); they are not tuned to the agent or the graph.
+    \item \texttt{lls4\_E5\_1}, \texttt{lls4\_E5\_2} and \texttt{lls4\_E5\_3} start from the same $\bm{X}(0)$, so their runs differ only by the graph; even $\bm{\alpha}(0)$ differs, as $\bm{w}$ depends on the graph.
+    \item \texttt{lls4} starts from the same $\bm{x}_1(0), \ldots, \bm{x}_4(0)$; \texttt{lls5\_1} uses the same random numbers, grouped into rows of five.
+    \item \texttt{lls5\_2} uses seed 2: with seed 1, $\bm{\alpha}(0) = [0, 0, 2, 1, 2]^\top$ and $\bm{\alpha}$ has period 3 only, whereas seed 2 gives the full period 6.
+    \item The initial state determines $\bm{\alpha}$ and $k_{\mathrm{sync}}$, but not $k^\star$, which holds for all initial states; \textit{e.g.}, \texttt{lls4\_E5\_1} synchronizes at $k_{\mathrm{sync}} = 15 < k^\star = 16$.
+    \item No initial state had to be redrawn: $\bm{\alpha}(0) \neq \bm{0}$ at the first draw in all six systems.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Initial states $\bm{x}_i(0)^\top$ of the agents, consensus weights $\bm{w}^\top$ and the starting point $\bm{\alpha}(0)^\top$ of the common trajectory. The last three systems start from the same $\bm{X}(0)$ and differ only in the graph.}
+    \label{tab:initial}
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{@{} l c c c c c c @{}}
+        \toprule
+         & \texttt{lls4} & \texttt{lls5\_1} & \texttt{lls5\_2} & \texttt{lls4\_E5\_1} & \texttt{lls4\_E5\_2} & \texttt{lls4\_E5\_3} \\
+        Seed & 1 & 1 & 2 & 1 & 1 & 1 \\
+        \midrule
+        $\bm{x}_1(0)^\top$ & $[1, 1, 2, 2]$ & $[1, 1, 2, 2, 0]$ & $[2, 0, 0, 0, 1]$ & $[1, 1, 2, 2]$ & $[1, 1, 2, 2]$ & $[1, 1, 2, 2]$ \\
+        $\bm{x}_2(0)^\top$ & $[0, 0, 2, 2]$ & $[0, 2, 2, 0, 0]$ & $[2, 1, 0, 1, 1]$ & $[0, 0, 2, 2]$ & $[0, 0, 2, 2]$ & $[0, 0, 2, 2]$ \\
+        $\bm{x}_3(0)^\top$ & $[0, 0, 2, 1]$ & $[2, 1, 0, 2, 0]$ & $[2, 2, 2, 0, 2]$ & $[0, 0, 2, 1]$ & $[0, 0, 2, 1]$ & $[0, 0, 2, 1]$ \\
+        $\bm{x}_4(0)^\top$ & $[0, 2, 0, 1]$ & $[1, 1, 1, 0, 0]$ & $[0, 1, 0, 0, 1]$ & $[0, 2, 0, 1]$ & $[0, 2, 0, 1]$ & $[0, 2, 0, 1]$ \\
+        $\bm{x}_5(0)^\top$ & -- & $[2, 2, 2, 1, 2]$ & $[0, 1, 0, 0, 2]$ & $[1, 1, 0, 0]$ & $[1, 1, 0, 0]$ & $[1, 1, 0, 0]$ \\
+        \midrule
+        $\bm{w}^\top$ & $[2, 0, 0, 2]$ & $[1, 2, 1, 1, 2]$ & $[1, 1, 2, 2, 1]$ & $[1, 2, 1, 1, 2]$ & $[1, 1, 2, 2, 1]$ & $[2, 1, 2, 1, 1]$ \\
+        $\bm{\alpha}(0)^\top$ & $[2, 0, 1, 0]$ & $[2, 2, 2, 0, 1]$ & $[2, 2, 1, 1, 1]$ & $[0, 2, 2, 2]$ & $[2, 0, 2, 2]$ & $[0, 2, 1, 0]$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------- %
+% RESULTS
+\section{Results} \label{sec:results} \noindent
+\begin{itemize}
+    \item In all six runs, $\bm{\alpha}(k+1) = \bm{A}\bm{\alpha}(k)$ and $\bm{\alpha}(k) \neq \bm{0}$ at every step, and the agent-wise simulation coincides with the stacked model~\eqref{eq:closed_loop}.
+    \item \texttt{lls4} (Fig.~\ref{fig:lls4}): agents 2 and 3 (identical rows) agree from $k = 4$ and reach $\bm{\alpha}$ at $k = 8$, agents 1 and 4 at $k = 12 = k^\star$; $\bm{\alpha}$ has period 4.
+    \item \texttt{lls5\_1}: $\nu = N - 1$ and $\mu = n$ are both maximal, so $k^\star = 20$ is the largest bound; agent 1 reaches $\bm{\alpha}$ at $k = 15$, the others at $k = 20$.
+    \item \texttt{lls5\_2}: agents 2, 3 and 4 (identical rows) agree from $k = 5$, agents 1 and 5 from $k = 10$, and both groups merge at $k = 15 = k^\star$.
+    \item \texttt{lls4\_E5\_1}: agent 1 reaches $\bm{\alpha}$ at $k = 11$, the others at $k = 15$, one step before $k^\star = 16$.
+    \item \texttt{lls4\_E5\_2}: agents 2, 3 and 4 agree from $k = 4$, agents 1 and 5 from $k = 8$, and all reach $\bm{\alpha}$ at $k = 12 = k^\star$.
+    \item \texttt{lls4\_E5\_3}: a cascade along the graph, $\mu = 4$ steps per link by the second local identity: agent 4 reaches $\bm{\alpha}$ at $k = 8$, agents 2 and 3 (receiving only from agent 4) at $k = 12$, and agents 1 and 5 (receiving only from agents 3 and 2) at $k = 16 = k^\star$.
+\end{itemize}
+
+\begin{figure}[!t]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/lls4_trajectories.pdf}
+        \caption{Trajectories}
+        \label{fig:lls4_trajectories}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/lls4_heatmaps.pdf}
+        \caption{Heatmaps}
+        \label{fig:lls4_heatmaps}
+    \end{subfigure}
+    \caption{Simulation of \texttt{lls4} from the initial state in Table~\ref{tab:initial}; $x_{i,j}(k)$ is the $j$-th entry of $\bm{x}_i(k)$, and $\norm{\cdot}_0$ counts the nonzero entries. (a) The entries of the agent states, slightly shifted vertically so that equal values remain visible, with $\bm{\alpha}$ as the gray band; bottom: the distance of each agent to $\bm{\alpha}$. (b) The same states as heatmaps, with one row per agent and one for $\bm{\alpha}$; bottom: the size of the synchronization error. The dashed lines mark $k_{\mathrm{sync}} = 12$.}
+    \label{fig:lls4}
+\end{figure}

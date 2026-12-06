@@ -1,0 +1,88 @@
+\documentclass[a4paper, 10pt, onecolumn, notitlepage]{report}
+\usepackage[margin=2cm]{geometry}
+
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{float}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[compact]{titlesec}
+\usepackage{needspace}
+\usepackage{titling}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Consensus and Synchronization of Multi-agent Systems over Finite Fields}, pdfauthor={Kristian Hengster-Movri\'{c}, \v{S}imon Lehk\'{y}, Farnaz Adib Yaghmaie}}
+
+% ---------------------------------------------------------------------- %
+% LAYOUT
+\setlength{\droptitle}{-1.5cm}
+\pretitle{\begin{center}}
+\posttitle{\par\end{center}\vspace{-0.6em}}
+\titleclass{\chapter}{straight}
+\titleformat{\chapter}[hang]{\LARGE\bfseries}{\thechapter}{0.8em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{1.5ex}
+\makeatletter
+\setlength{\@fptop}{0pt} % float pages start at the top
+\makeatother
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlist[itemize]{leftmargin=*, topsep=2pt, itemsep=2pt, parsep=0pt}
+\setlist[itemize,1]{label=$\bullet$}
+\setlist[itemize,2]{label=--}
+\setlist[enumerate]{label=\arabic*), leftmargin=*, topsep=2pt, itemsep=2pt, parsep=0pt}
+
+\newtheorem{Theo}{Theorem}
+\newtheorem{Lem}{Lemma}
+\newtheorem{Assum}{Assumption}
+\newtheorem{Rem}{Remark}
+\newtheorem{Cor}{Corollary}
+\newtheorem{Def}{Definition}
+\newtheorem{Prop}{Proposition}
+
+% ---------------------------------------------------------------------- %
+\title{\LARGE \bf Consensus and Synchronization of Multi-agent Systems \\ over Finite Fields}
+
+% ---------------------------------------------------------------------- %
+% AUTHORS
+\author{Kristian Hengster-Movri\'{c}, \v{S}imon Lehk\'{y}, Farnaz Adib Yaghmaie}
+\preauthor{\begin{center}\large}
+\postauthor{\par\end{center}\vspace{-1.4em}}
+\date{}
+\predate{}
+\postdate{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+% ---------------------------------------------------------------------- %
+% LEADERLESS SYNCHRONIZATION
+\chapter{Leaderless Synchronization} \label{ch:leaderless}
+\input{doc_parts/leaderless/01_model}
+\input{doc_parts/leaderless/02_conditions}
+\input{doc_parts/leaderless/03_simulation}
+\input{doc_parts/leaderless/04_agents}
+\input{doc_parts/leaderless/05_graphs}
+\input{doc_parts/leaderless/06_systems}
+
+% ---------------------------------------------------------------------- %
+% PINNING CONTROL
+\clearpage
+\chapter{Pinning Control} \label{ch:pinning}
+\input{doc_parts/pinning/01_model}
+\input{doc_parts/pinning/02_augmented_graph}
+\input{doc_parts/pinning/03_simulation}
+\input{doc_parts/pinning/04_example}
+
+\end{document}

@@ -1,0 +1,12 @@
+% ---------------------------------------------------------------------- %
+% SIMULATION
+\section{Simulation} \label{sec:pin_simulation} \noindent
+\begin{itemize}
+    \item \textbf{Code.} The same script with \texttt{PROTOCOL = "pinning"} simulates one system of \texttt{systems\_pinning.yaml}, given by $p$, $\bm{A}$, $\bm{B}$, $\bm{K}$, the follower graph $\bm{E}$, the diagonal matrix $\bm{G}$, $k_{\max}$ and a seed.
+    \item \textbf{Steps of one run.} The run checks (i'), builds $\bar{\bm{E}}$ with the leader as the last agent, and performs the steps of Section~\ref{sec:simulation} on $\bar{\bm{E}}$ unchanged; in particular:
+    \begin{itemize}
+        \item the initial state contains $\bm{x}_0(0)$ as its last row and is redrawn if $\bm{x}_0(0) = \bm{0}$;
+        \item the saved data also contain $\bm{G}$ and a flag for the leader, whose trajectory is stored as the last agent;
+        \item in the figures, the leader is agent 0: the gray band of the trajectories and the bottom row of the heatmaps (Fig.~\ref{fig:pin4}).
+    \end{itemize}
+\end{itemize}

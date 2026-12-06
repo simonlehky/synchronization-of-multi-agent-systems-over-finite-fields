@@ -1,0 +1,16 @@
+% ---------------------------------------------------------------------- %
+% SIMULATION
+\section{Simulation} \label{sec:simulation} \noindent
+\begin{itemize}
+    \item \textbf{Code.} The script \texttt{sync\_over\_finite\_fields.py} with \texttt{PROTOCOL = "leaderless"} simulates one system of \texttt{systems\_leaderless.yaml}, given by $p$, $\bm{A}$, $\bm{B}$, $\bm{K}$, $\bm{E}$, the number of steps $k_{\max}$ and a seed.
+    \item \textbf{Arithmetic.} Integer arithmetic, reduced modulo $p$ after every product. Characteristic polynomials are computed by the Faddeev--LeVerrier recursion, which divides by $1, 2, \ldots, n$; as these divisions are impossible in $\mathbb{F}_p$ for multiples of $p$, the recursion runs over $\mathbb{Z}$ and its coefficients are reduced modulo $p$ only at the end.
+    \item \textbf{Steps of one run.}
+    \begin{enumerate}
+        \item \emph{Conditions.} Check (i) and (ii) and determine $\mu$; the run stops if a condition fails.
+        \item \emph{Consensus weights.} $\bm{w}$ and $\nu$ from the powers of $\bm{E}$.
+        \item \emph{Initial state.} All entries of $\bm{x}_1(0), \ldots, \bm{x}_N(0)$ are drawn uniformly from $\mathbb{F}_p$ by NumPy's PCG64 generator, initialized with the seed, so that every run is reproducible; the draw is repeated if $\bm{\alpha}(0) = \bm{0}$.
+        \item \emph{Simulation.} The protocol~\eqref{eq:protocol}, agent by agent, for $k = 0, \ldots, k_{\max} - 1$, cross-checked at every step against the stacked model~\eqref{eq:closed_loop}.
+        \item \emph{Analysis.} $\bm{\alpha}(k)$, $\bm{\varepsilon}(k)$ and $\norm{\bm{\varepsilon}(k)}_0$; the step $k_{\mathrm{sync}}$ from which $\bm{\varepsilon}(k) = \bm{0}$; checks of $\bm{\alpha}(k+1) = \bm{A}\bm{\alpha}(k)$ and $\bm{\alpha}(k) \neq \bm{0}$; the period of $\bm{\alpha}$; and $k^\star$ from~\eqref{eq:worst_case}.
+        \item \emph{Output.} The results are saved to \texttt{data/<system>.npz}. With \texttt{PLOT = True}, two figures are drawn from the saved data to \texttt{fig/} (Fig.~\ref{fig:lls4}): the trajectories, with each agent's distance $\norm{\bm{x}_i(k) - \bm{\alpha}(k)}_0$, and heatmaps of the values, with $\norm{\bm{\varepsilon}(k)}_0$.
+    \end{enumerate}
+\end{itemize}

@@ -1,0 +1,56 @@
+% ---------------------------------------------------------------------- %
+% EXAMPLE
+\section{Example} \label{sec:pin4} \noindent
+\begin{itemize}
+    \item \textbf{System \texttt{pin4}.} The agent $\Sigma_4$ of Section~\ref{sec:agents} with $N = 4$ followers on the graph of Fig.~\ref{fig:pin_graph}, in which only follower 4 is pinned:
+    \begin{equation}
+        \label{eq:pin4}
+        \bm{E} = \begin{bmatrix} 0 & 1 & 2 & 1 \\ 1 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}, \qquad \bm{G} = \operatorname{diag}(0, 0, 0, 1), \qquad \bar{\bm{E}} = \begin{bmatrix} 0 & 1 & 2 & 1 & 0 \\ 1 & 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 1 \end{bmatrix}.
+    \end{equation}
+    \item \textbf{Graph.} $P_{\bm{E}}(\lambda) = \lambda^4$ with $\nu = 3$, so $k^\star = \nu\mu = 12$. Follower 4 receives only from the leader, follower 1 from followers 2, 3 and 4, and followers 2 and 3, which have identical rows, only from follower 1.
+    \item \textbf{Initial state.} Seed 1, as for \texttt{lls4}: the followers start from the states of the agents of \texttt{lls4} (Table~\ref{tab:initial}) and the leader from $\bm{x}_0(0) = [1, 1, 0, 0]^\top$.
+    \item \textbf{Results} (Fig.~\ref{fig:pin4}).
+    \begin{itemize}
+        \item Follower 4, pinned directly, reaches the leader at $k = 4 = \mu$; followers 2 and 3 agree from $k = 4$.
+        \item Follower 1 reaches the leader at $k = 8$, and followers 2 and 3, which receive only from follower 1, $\mu$ steps later at $k = 12 = k^\star$, by the second local identity.
+        \item The leader's trajectory has period 8. The agents of \texttt{lls4}, starting from the same states, also synchronize at $k = 12$, but to $\bm{\alpha} = (\bm{x}_1 + \bm{x}_4)/2$ with period 4.
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[agent/.style={circle, draw, minimum size=5.5mm, inner sep=0pt, font=\small}, leader/.style={circle, draw, double, minimum size=5.5mm, inner sep=0pt, font=\small}, w1/.style={-{Stealth[length=1.8mm]}, semithick}, w2/.style={-{Stealth[length=1.8mm]}, semithick, densely dashed}]
+        \node[leader] (L0) at (-2.400, 0.000) {0};
+        \node[agent] (P4) at (-1.200, 0.000) {4};
+        \node[agent] (P1) at (0.000, 0.000) {1};
+        \node[agent] (P2) at (1.300, 0.750) {2};
+        \node[agent] (P3) at (1.300, -0.750) {3};
+        \draw[w1] (L0) -- (P4);
+        \draw[w1] (P4) -- (P1);
+        \draw[w1] (P2) to[bend left=18] (P1);
+        \draw[w1] (P1) to[bend left=18] (P2);
+        \draw[w2] (P3) to[bend left=18] (P1);
+        \draw[w1] (P1) to[bend left=18] (P3);
+    \end{tikzpicture}
+    \caption{Graph of \texttt{pin4}: the leader 0 (double circle) pins follower 4 with $g_4 = 1$; arrows as in Fig.~\ref{fig:graphs}.}
+    \label{fig:pin_graph}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/pin4_trajectories.pdf}
+        \caption{Trajectories}
+        \label{fig:pin4_trajectories}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/pin4_heatmaps.pdf}
+        \caption{Heatmaps}
+        \label{fig:pin4_heatmaps}
+    \end{subfigure}
+    \caption{Simulation of \texttt{pin4}, drawn as in Fig.~\ref{fig:lls4}. (a) The leader $\bm{x}_0$ is the gray band; bottom: the distance $\norm{\bm{x}_i(k) - \bm{x}_0(k)}_0$ of each follower to the leader. (b) The leader is the bottom row, agent 0; bottom: the size $\norm{\bm{\delta}(k)}_0$ of the error. The dashed lines mark $k_{\mathrm{sync}} = 12$.}
+    \label{fig:pin4}
+\end{figure}

@@ -1,0 +1,20 @@
+% ---------------------------------------------------------------------- %
+% AUGMENTED GRAPH
+\section{Augmented Graph} \label{sec:augmented} \noindent
+\begin{itemize}
+    \item \textbf{Leader as a node.} Adding the leader as node $N+1$ gives the augmented graph matrix and Laplacian
+    \begin{equation}
+        \label{eq:augmented}
+        \bar{\bm{E}} = \begin{bmatrix} \bm{E} & \bm{G}\bm{1}_N \\ \bm{0}^\top & 1 \end{bmatrix}, \qquad \bar{\bm{L}} = \bm{I}_{N+1} - \bar{\bm{E}} = \begin{bmatrix} \bm{L} & -\bm{G}\bm{1}_N \\ \bm{0}^\top & 0 \end{bmatrix}.
+    \end{equation}
+    The last column $\bm{G}\bm{1}_N$ carries the pinning; without it, as in $\operatorname{blkdiag}(\bm{E}, 1)$, the leader would be disconnected.
+    \item \textbf{Same protocol.} The leaderless protocol~\eqref{eq:protocol} on $\bar{\bm{E}}$ is the pinning protocol: the rows $i \leq N$ of $\bar{\bm{L}}$ give~\eqref{eq:pin_protocol}, and the zero row of the leader gives $\bm{u}_0 = \bm{0}$, \textit{i.e.}, $\bm{x}_0(k+1) = \bm{A}\bm{x}_0(k)$.
+    \item \textbf{Same conditions.} Under (i'), $\bar{\bm{E}}$ satisfies condition (i) of Chapter~\ref{ch:leaderless}:
+    \begin{itemize}
+        \item $\bar{\bm{E}}\bm{1}_{N+1} = \bm{1}_{N+1}$, as $(\bm{E} + \bm{G})\bm{1}_N = \bm{1}_N$;
+        \item $P_{\bar{\bm{E}}}(\lambda) = (\lambda - 1)P_{\bm{E}}(\lambda) = (\lambda - 1)\lambda^{N}$;
+        \item $\bar{\bm{E}}^k = \bm{1}_{N+1}\bm{e}_{N+1}^\top$ for $k \geq \nu$: then $\bm{E}^k = \bm{0}$, and the last column is $\sum_{j<k} \bm{E}^j\bm{G}\bm{1}_N = (\bm{I}_N - \bm{E})^{-1}\bm{G}\bm{1}_N = \bm{1}_N$.
+    \end{itemize}
+    Hence $\bm{w} = \bm{e}_{N+1}$: the common trajectory is the leader, $\bm{\alpha} = \bm{x}_0$, the errors are $\bm{\varepsilon}_i = \bm{\delta}_i$, and $\nu$ is the nilpotency index of $\bm{E}$.
+    \item \textbf{Consequence.} Everything in Chapter~\ref{ch:leaderless} applies to $\bar{\bm{E}}$ unchanged: the worst case~\eqref{eq:worst_case}, the bound $k^\star \leq \nu\mu$ and the two local identities, in which the leader is a neighbor whose error is always zero.
+\end{itemize}

@@ -1,0 +1,25 @@
+% ---------------------------------------------------------------------- %
+% AGENT MODELS
+\section{Agent Models} \label{sec:agents} \noindent
+\begin{itemize}
+    \item Three single-input agent models $\Sigma = (\bm{A}, \bm{B}, \bm{K})$ over $\mathbb{F}_3$ (Table~\ref{tab:agents}); all satisfy (ii) and have an invertible $\bm{A}$, so $\bm{\alpha}$ never vanishes once $\bm{\alpha}(0) \neq \bm{0}$.
+    \item $\Sigma_4$ ($n = 4$): $\bm{A}$ is a companion matrix and $\bm{K}$ is its last row, so $\bm{A} - \bm{B}\bm{K}$ is the shift matrix; $P_{\bm{A}}(\lambda) = \lambda^4 + \lambda^3 + \lambda + 2$.
+    \item $\Sigma_{5,1}$ and $\Sigma_{5,2}$ ($n = 5$): $\bm{A}$, $\bm{B}$ and $\bm{K}$ without zero entries, with $P_{\bm{A}}(\lambda) = \lambda^5 + 2\lambda^3 + 2\lambda^2 + \lambda + 2$ and $P_{\bm{A}}(\lambda) = (\lambda - 1)(\lambda^4 + \lambda^2 + 1)$, respectively. $\bm{A}$ and $\bm{B}$ were drawn at random until $\bm{A}$ was invertible of a prescribed order and the deadbeat gain $\bm{K} = \bm{e}_n^\top \bm{C}^{-1} \bm{A}^{n}$ of Ackermann's formula, $\bm{C} = [\bm{B}, \bm{A}\bm{B}, \ldots, \bm{A}^{n-1}\bm{B}]$, had no zero entries.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Agent models over $\mathbb{F}_3$; $\mu$ is the nilpotency index of $\bm{A} - \bm{B}\bm{K}$.}
+    \label{tab:agents}
+    \small
+    \setlength{\arraycolsep}{3pt}
+    \begin{tabular}{@{} l c c c c c c @{}}
+        \toprule
+        Agent & $\bm{A}$ & $\bm{B}^\top$ & $\bm{K}$ & $\bm{A} - \bm{B}\bm{K}$ & $\mu$ & $\operatorname{ord}(\bm{A})$ \\
+        \midrule
+        $\Sigma_4$ & $\begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 1 & 2 & 0 & 2 \end{bmatrix}$ & $\begin{bmatrix} 0 & 0 & 0 & 1 \end{bmatrix}$ & $\begin{bmatrix} 1 & 2 & 0 & 2 \end{bmatrix}$ & $\begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix}$ & 4 & 8 \\ \addlinespace[6pt]
+        $\Sigma_{5,1}$ & $\begin{bmatrix} 2 & 1 & 1 & 2 & 2 \\ 1 & 2 & 2 & 1 & 2 \\ 2 & 1 & 2 & 2 & 2 \\ 1 & 1 & 2 & 1 & 2 \\ 1 & 1 & 2 & 2 & 2 \end{bmatrix}$ & $\begin{bmatrix} 1 & 2 & 1 & 2 & 1 \end{bmatrix}$ & $\begin{bmatrix} 2 & 1 & 2 & 2 & 2 \end{bmatrix}$ & $\begin{bmatrix} 0 & 0 & 2 & 0 & 0 \\ 0 & 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 2 & 1 & 0 & 1 \\ 2 & 0 & 0 & 0 & 0 \end{bmatrix}$ & 5 & 8 \\ \addlinespace[6pt]
+        $\Sigma_{5,2}$ & $\begin{bmatrix} 2 & 2 & 1 & 1 & 1 \\ 1 & 1 & 1 & 2 & 1 \\ 2 & 2 & 1 & 2 & 2 \\ 2 & 1 & 1 & 1 & 2 \\ 1 & 2 & 2 & 1 & 2 \end{bmatrix}$ & $\begin{bmatrix} 2 & 1 & 1 & 2 & 2 \end{bmatrix}$ & $\begin{bmatrix} 1 & 1 & 2 & 2 & 2 \end{bmatrix}$ & $\begin{bmatrix} 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 2 & 0 & 2 \\ 1 & 1 & 2 & 0 & 0 \\ 0 & 2 & 0 & 0 & 1 \\ 2 & 0 & 1 & 0 & 1 \end{bmatrix}$ & 5 & 6 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
