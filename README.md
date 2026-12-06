@@ -2,9 +2,9 @@
 
 Python code accompanying the paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies*, IEEE Conference on Decision and Control (CDC) 2026.
 
-**Authors:**
-Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*;
-Šimon Lehký, *Czech Technical University in Prague, Czech Republic*;
+**Authors:**\
+Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*\
+Šimon Lehký, *Czech Technical University in Prague, Czech Republic*\
 Farnaz Adib Yaghmaie, *Linköping University, Sweden*
 
 <p align="center">
@@ -12,7 +12,7 @@ Farnaz Adib Yaghmaie, *Linköping University, Sweden*
   &nbsp;&nbsp;
   <img src="sync_over_finite_fields/fig/preview/pin4_trajectories.png" width="40%" alt="Pinning control of the same four agents with a leader">
 </p>
-<p align="center"><em>Four agents over $\mathbb{F}_3$ reaching exact agreement in finitely many steps, without a leader (left) and following a leader (right).</em></p>
+<p align="center"><em>Four agents over 𝔽<sub>3</sub> reaching exact agreement in finitely many steps, without a leader (left) and following a leader (right).</em></p>
 
 ## About
 

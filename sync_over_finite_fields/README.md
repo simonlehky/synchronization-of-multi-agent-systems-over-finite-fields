@@ -52,7 +52,7 @@ x_i(k+1) = A\,x_i(k) + B\,u_i(k), \qquad x_i(k) \in \mathbb{F}_p^n, \quad u_i(k)
 
 ### Leaderless synchronization
 
-The $N$ agents communicate over a graph with the matrix $E \in \mathbb{F}_p^{N \times N}$, where $e_{ij} \neq 0$ means that agent $i$ receives the state of agent $j$. Each agent runs
+The $N$ agents communicate over a graph with the matrix $`E \in \mathbb{F}_p^{N \times N}`$, where $`e_{ij} \neq 0`$ means that agent $i$ receives the state of agent $j$. Each agent runs
 
 ```math
 u_i(k) = -K \Big( x_i(k) - \sum_{j=1}^{N} e_{ij}\, x_j(k) \Big),

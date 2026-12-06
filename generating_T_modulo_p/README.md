@@ -4,15 +4,15 @@ This folder, `generating_T_modulo_p`, contains Python implementations of methods
 
 It is one of the two folders of the repository accompanying the paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (IEEE CDC 2026, see [Citation](#citation)); the other folder is [`sync_over_finite_fields`](../sync_over_finite_fields).
 
-**Authors:**
-Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*;
-Šimon Lehký, *Czech Technical University in Prague, Czech Republic*;
+**Authors:**\
+Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*\
+Šimon Lehký, *Czech Technical University in Prague, Czech Republic*\
 Farnaz Adib Yaghmaie, *Linköping University, Sweden*
 
 <p align="center">
   <img src="fig/preview/delta_RS_Np.png" width="55%" alt="Probability that one sampling-and-rejection trial succeeds, over N and p">
 </p>
-<p align="center"><em>Probability $\delta^{RS}_{N,p}$ that a uniformly random row-stochastic matrix is invertible and not a permutation matrix, over the matrix dimension $N$ and the field characteristic $p$.</em></p>
+<p align="center"><em>Probability δ<sub>N,p</sub><sup>RS</sup> that a uniformly random row-stochastic matrix is invertible and not a permutation matrix, over the matrix dimension N and the field characteristic p.</em></p>
 
 ## Contents
 
@@ -70,9 +70,9 @@ The invertible block method builds
 S = \begin{bmatrix} S_{N-1} & \mathbf{0} \\ c^\top & 1 \end{bmatrix}, \qquad Q = \begin{bmatrix} I_{N-1} & \mathbf{1} \\ \mathbf{0}^\top & 1 \end{bmatrix}, \qquad T = Q S Q^{-1},
 ```
 
-with $S_{N-1}$ uniform among the invertible $(N-1) \times (N-1)$ matrices, built row by row from rows linearly independent of the previous ones, and $c$ uniform in $\mathbb{F}_p^{N-1}$. As $S$ fixes $\mathbf{e}_N$ and $Q\mathbf{e}_N = \mathbf{1}$, $T$ is row-stochastic, and the map $S \mapsto Q S Q^{-1}$ is a bijection onto $G^{RS}_{N,p}$, which gives its size in the table above.
+with $`S_{N-1}`$ uniform among the invertible $(N-1) \times (N-1)$ matrices, built row by row from rows linearly independent of the previous ones, and $c$ uniform in $`\mathbb{F}_p^{N-1}`$. As $S$ fixes $`\mathbf{e}_N`$ and $`Q\mathbf{e}_N = \mathbf{1}`$, $T$ is row-stochastic, and the map $S \mapsto Q S Q^{-1}$ is a bijection onto $`G^{RS}_{N,p}`$, which gives its size in the table above.
 
-SAR and UT follow the algorithms of the same names in the paper, and IB its construction of $G^{RS}_{N,p}$ through $Q$. With `EXCLUDE_PERMUTATIONS = False`, the methods also return permutation matrices: SAR and IB then sample all of $G^{RS}_{N,p}$, and UT and LT include $I_N$.
+SAR and UT follow the algorithms of the same names in the paper, and IB its construction of $`G^{RS}_{N,p}`$ through $Q$. With `EXCLUDE_PERMUTATIONS = False`, the methods also return permutation matrices: SAR and IB then sample all of $`G^{RS}_{N,p}`$, and UT and LT include $`I_N`$.
 
 ## Folder structure
 
@@ -168,8 +168,8 @@ USE_LATEX = False                            # True: text typeset by LaTeX
 
 | Quantity | Formula | Meaning |
 | --- | --- | --- |
-| `delta_RS` | $\delta^{RS}_{N,p} = (\lvert G^{RS}_{N,p} \rvert - N!) / p^{N(N-1)}$ | probability that one SAR trial succeeds |
-| `delta_URS` | $\delta^{URS}_{N,p} = \lvert U^{RS}_{N,p} \rvert / (\lvert G^{RS}_{N,p} \rvert - N!)$ | share of the upper triangular matrices among all invertible row-stochastic non-permutation matrices |
+| `delta_RS` | $`\delta^{RS}_{N,p} = (\lvert G^{RS}_{N,p} \rvert - N!) / p^{N(N-1)}`$ | probability that one SAR trial succeeds |
+| `delta_URS` | $`\delta^{URS}_{N,p} = \lvert U^{RS}_{N,p} \rvert / (\lvert G^{RS}_{N,p} \rvert - N!)`$ | share of the upper triangular matrices among all invertible row-stochastic non-permutation matrices |
 | `card_U` | $\lvert U^{RS}_{N,p} \rvert = (p-1)^{N-1} p^{(N-1)(N-2)/2} - 1$ | number of matrices UT can generate |
 
 The cardinality grows like $p^{N^2/2}$, so it has its own, smaller grid. For every quantity, the script prints a table of its values and saves three figures to `fig/`: a surface over $(N, p)$ (`<quantity>_Np.pdf`), curves over $N$, one for each $p$ (`<quantity>_N.pdf`), and curves over $p$, one for each $N$ (`<quantity>_p.pdf`). The fonts are sized for figures that are scaled down to about half the page width in the paper.
