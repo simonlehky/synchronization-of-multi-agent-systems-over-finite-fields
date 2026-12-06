@@ -1,6 +1,8 @@
 # Synchronization of Multi-agent Systems over Finite Fields
 
-Python code accompanying the paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies*, IEEE Conference on Decision and Control (CDC) 2026.
+This repository contains Python code for multi-agent systems whose agents store and exchange only values from a finite field $\mathbb{F}_p$. It simulates leaderless synchronization and pinning control, in which the agents reach exact agreement after finitely many steps, and generates the invertible row-stochastic matrices that produce new communication graphs for them.
+
+The code accompanies the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
 
 **Authors:**\
 Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*\

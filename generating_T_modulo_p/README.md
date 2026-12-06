@@ -2,7 +2,7 @@
 
 This folder contains Python implementations of methods that generate **uniformly random invertible row-stochastic matrices** $T$ over a finite field $\mathbb{F}_p$, together with plots of the densities and cardinalities of the matrix sets involved.
 
-This subfolder belongs to the repository of the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
+The code accompanies the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
 
 **Authors:**\
 Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*\

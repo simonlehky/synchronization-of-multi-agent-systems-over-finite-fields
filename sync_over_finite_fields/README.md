@@ -2,7 +2,7 @@
 
 This folder contains a Python simulation of **leaderless synchronization** and **pinning control with a leader** for networks of identical linear agents whose states, inputs and gains take values in a finite field $\mathbb{F}_p$, together with LaTeX notes that describe the model, the conditions and the simulated examples.
 
-This subfolder belongs to the repository of the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
+The code accompanies the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
 
 **Authors:**\
 Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*\
