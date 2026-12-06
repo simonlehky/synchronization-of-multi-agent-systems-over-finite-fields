@@ -1,8 +1,8 @@
 # Generating Invertible Row-Stochastic Matrices over Finite Fields
 
-This folder, `generating_T_modulo_p`, contains Python implementations of methods that generate **uniformly random invertible row-stochastic matrices** $T$ over a finite field $\mathbb{F}_p$, together with plots of the densities and cardinalities of the matrix sets involved.
+This folder contains Python implementations of methods that generate **uniformly random invertible row-stochastic matrices** $T$ over a finite field $\mathbb{F}_p$, together with plots of the densities and cardinalities of the matrix sets involved.
 
-It is one of the two folders of the repository accompanying the paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (IEEE CDC 2026, see [Citation](#citation)); the other folder is [`sync_over_finite_fields`](../sync_over_finite_fields).
+This subfolder belongs to the repository of the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
 
 **Authors:**\
 Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*\

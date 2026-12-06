@@ -1,10 +1,13 @@
 # Leaderless Synchronization and Pinning Control over Finite Fields
 
-This folder, `sync_over_finite_fields`, contains a Python simulation of **leaderless synchronization** and **pinning control with a leader** for networks of identical linear agents whose states, inputs and gains take values in a finite field $\mathbb{F}_p$, together with LaTeX notes that describe the model, the conditions and the simulated examples.
+This folder contains a Python simulation of **leaderless synchronization** and **pinning control with a leader** for networks of identical linear agents whose states, inputs and gains take values in a finite field $\mathbb{F}_p$, together with LaTeX notes that describe the model, the conditions and the simulated examples.
 
-It is one of the two folders of the repository accompanying the paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (IEEE CDC 2026, see [Citation](#citation)); the other folder is [`generating_T_modulo_p`](../generating_T_modulo_p).
+This subfolder belongs to the repository of the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
 
-**Authors:** Kristian Hengster-Movrić, Šimon Lehký, Farnaz Adib Yaghmaie
+**Authors:**\
+Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*\
+Šimon Lehký, *Czech Technical University in Prague, Czech Republic*\
+Farnaz Adib Yaghmaie, *Linköping University, Sweden*
 
 <p align="center">
   <img src="fig/preview/lls4_trajectories.png" width="45%" alt="Leaderless synchronization of the system lls4">
