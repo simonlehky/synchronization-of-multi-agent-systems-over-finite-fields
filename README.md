@@ -72,7 +72,9 @@ K. Hengster-Movrić, Š. Lehký and F. Adib Yaghmaie, "Consensus and Synchroniza
 }
 ```
 
-## Copyright
+## License
+
+The code is released under the [BSD 3-Clause License](LICENSE).
 
 © 2026 Šimon Lehký / Czech Technical University in Prague  
 © 2026 Farnaz Adib Yaghmaie / Linköping University

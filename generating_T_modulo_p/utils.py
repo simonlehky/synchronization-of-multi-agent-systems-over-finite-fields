@@ -8,7 +8,7 @@
 #                 (c) 2026 Simon Lehky / Czech Technical University in Prague
 #  Year         : 2026
 #  Repository   : https://github.com/simonlehky/synchronization-of-multi-agent-systems-over-finite-fields
-#  License      : Czech Technical University in Prague, Linkoping University,
+#  License      : BSD-3-Clause, see LICENSE in the repository root
 # ============================================================================================================
 
 """General tools for generating_T_modulo_p.py and density_plot.py (the generation methods

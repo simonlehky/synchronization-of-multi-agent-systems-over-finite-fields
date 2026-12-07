@@ -7,7 +7,7 @@
 #  Copyright    : (c) 2026 Simon Lehky / Czech Technical University in Prague
 #  Year         : 2026
 #  Repository   : https://github.com/simonlehky/synchronization-of-multi-agent-systems-over-finite-fields
-#  License      : Czech Technical University in Prague, Linkoping University,
+#  License      : BSD-3-Clause, see LICENSE in the repository root
 # ============================================================================================================
 
 # Each entry under "systems" is one system. Choose the one to simulate with SYSTEM at the bottom
