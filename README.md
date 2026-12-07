@@ -1,6 +1,6 @@
 # Synchronization of Multi-agent Systems over Finite Fields
 
-This repository contains Python code for multi-agent systems whose agents store and exchange only values from a finite field $\mathbb{F}_p$. It simulates leaderless synchronization and pinning control, in which the agents reach exact agreement after finitely many steps, and generates the invertible row-stochastic matrices that produce new communication graphs for them.
+This repository contains Python code for multi-agent systems whose agents store and exchange only values from a finite field 𝔽<sub><i>p</i></sub>. It simulates leaderless synchronization and pinning control, in which the agents reach exact agreement after finitely many steps, and generates the invertible row-stochastic matrices that produce new communication graphs for them.
 
 The code accompanies the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
 
@@ -18,16 +18,16 @@ Farnaz Adib Yaghmaie, *Linköping University, Sweden*
 
 ## About
 
-Agents that store and exchange only values from a finite alphabet arise, for example, in IoT devices, in sensor networks with little memory and in discretized orientations of rigid bodies. The paper studies consensus and synchronization of identical linear agents whose states, inputs and gains take values in a finite field $\mathbb{F}_p$, with all arithmetic modulo a prime $p$. Under the right conditions on the agents and on the communication graph, the agents reach **exact agreement after a finite number of steps**, either on a common trajectory (leaderless synchronization) or on the trajectory of a leader (pinning control).
+Agents that store and exchange only values from a finite alphabet arise, for example, in IoT devices, in sensor networks with little memory and in discretized orientations of rigid bodies. The paper studies consensus and synchronization of identical linear agents whose states, inputs and gains take values in a finite field 𝔽<sub><i>p</i></sub>, with all arithmetic modulo a prime $p$. Under the right conditions on the agents and on the communication graph, the agents reach **exact agreement after a finite number of steps**, either on a common trajectory (leaderless synchronization) or on the trajectory of a leader (pinning control).
 
-The graphs that guarantee synchronization are described by admissible graph matrices: row-stochastic over $\mathbb{F}_p$, with the eigenvalues $1, 0, \ldots, 0$. New admissible graph matrices are generated from a seed matrix $E$ by the similarity transformation $T^{-1} E T$ with an invertible row-stochastic matrix $T$. This repository contains the code for both parts: the synchronization itself and the generation of the matrices $T$.
+The graphs that guarantee synchronization are described by admissible graph matrices: row-stochastic over 𝔽<sub><i>p</i></sub>, with the eigenvalues $1, 0, \ldots, 0$. New admissible graph matrices are generated from a seed matrix $E$ by the similarity transformation $T^{-1} E T$ with an invertible row-stochastic matrix $T$. This repository contains the code for both parts: the synchronization itself and the generation of the matrices $T$.
 
 ## Contents
 
 | Folder | What it does |
 | --- | --- |
 | [`sync_over_finite_fields`](sync_over_finite_fields) | Simulates leaderless synchronization and pinning control: checks the synchronization conditions, simulates the network, finds the step from which the agents agree and the worst case over all initial states, and plots the results. Includes LaTeX notes with the model and the examples. |
-| [`generating_T_modulo_p`](generating_T_modulo_p) | Generates uniformly random invertible row-stochastic matrices $T$ over $\mathbb{F}_p$, which transform admissible graph matrices into further admissible ones, by sampling and rejection, an invertible block construction and triangular forms. Plots how the densities and cardinalities of these matrix sets depend on $N$ and $p$. |
+| [`generating_T_modulo_p`](generating_T_modulo_p) | Generates uniformly random invertible row-stochastic matrices $T$ over 𝔽<sub><i>p</i></sub>, which transform admissible graph matrices into further admissible ones, by sampling and rejection, an invertible block construction and triangular forms. Plots how the densities and cardinalities of these matrix sets depend on $N$ and $p$. |
 
 Each folder has its own README with the method, the settings and the results.
 

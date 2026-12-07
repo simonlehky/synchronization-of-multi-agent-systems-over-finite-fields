@@ -1,4 +1,4 @@
-# ==============================================================================================
+# ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
 #  File         : systems_leaderless.yaml
 #  Description  : Leaderless systems, simulated by sync_over_finite_fields.py with
@@ -6,9 +6,9 @@
 #  Authors      : Kristian Hengster-Movric, Simon Lehky, Farnaz Adib Yaghmaie
 #  Copyright    : (c) 2026 Simon Lehky / Czech Technical University in Prague
 #  Year         : 2026
-#  Repository   : https://github.com/simonlehky/generating_T_modulo_p
+#  Repository   : https://github.com/simonlehky/synchronization-of-multi-agent-systems-over-finite-fields
 #  License      : Czech Technical University in Prague, Linkoping University,
-# ==============================================================================================
+# ============================================================================================================
 
 # Each entry under "systems" is one system. Choose the one to simulate with SYSTEM at the bottom
 # of the script. The name is also used in the printed report and in the names of the saved files

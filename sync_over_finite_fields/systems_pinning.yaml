@@ -1,4 +1,4 @@
-# ==============================================================================================
+# ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
 #  File         : systems_pinning.yaml
 #  Description  : Pinning-control systems with a leader, simulated by sync_over_finite_fields.py
@@ -6,9 +6,9 @@
 #  Authors      : Kristian Hengster-Movric, Simon Lehky, Farnaz Adib Yaghmaie
 #  Copyright    : (c) 2026 Simon Lehky / Czech Technical University in Prague
 #  Year         : 2026
-#  Repository   : https://github.com/simonlehky/generating_T_modulo_p
+#  Repository   : https://github.com/simonlehky/synchronization-of-multi-agent-systems-over-finite-fields
 #  License      : Czech Technical University in Prague, Linkoping University,
-# ==============================================================================================
+# ============================================================================================================
 
 # Each entry under "systems" is one system of N followers 1, ..., N and a leader, agent 0, with the
 # same dynamics. The leader is not controlled, x_0(k+1) = A x_0(k); follower i uses the states of

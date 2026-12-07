@@ -1,4 +1,4 @@
-# ==============================================================================================
+# ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
 #  File         : sync_over_finite_fields.py
 #  Description  : Leaderless synchronization and pinning control of identical linear agents over
@@ -7,9 +7,9 @@
 #  Authors      : Kristian Hengster-Movric, Simon Lehky, Farnaz Adib Yaghmaie
 #  Copyright    : (c) 2026 Simon Lehky / Czech Technical University in Prague
 #  Year         : 2026
-#  Repository   : https://github.com/simonlehky/generating_T_modulo_p
+#  Repository   : https://github.com/simonlehky/synchronization-of-multi-agent-systems-over-finite-fields
 #  License      : Czech Technical University in Prague, Linkoping University,
-# ==============================================================================================
+# ============================================================================================================
 
 """Synchronization of identical linear agents over the finite field F_p, leaderless or with a leader.
 
@@ -62,9 +62,9 @@ DATA_DIR = HERE / "data"  # saved results, one .npz file per system
 FIG_DIR = HERE / "fig"    # figures, two PDF files per system
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # NETWORK MODEL
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def laplacian(E: np.ndarray, p: int) -> np.ndarray:
     """Graph Laplacian L = I - E over F_p (every row sums to zero)."""
     return (np.eye(E.shape[0], dtype=int) - E) % p
@@ -132,9 +132,9 @@ def closed_loop_matrix(A: np.ndarray, B: np.ndarray, K: np.ndarray, L: np.ndarra
     return (np.kron(np.eye(N, dtype=int), A) - np.kron(L, B @ K)) % p
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # SIMULATION
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def random_initial_state(w: np.ndarray, n: int, p: int, rng: np.random.Generator) -> np.ndarray:
     """Random states (row i = x_i(0)), redrawn until alpha(0) = w^T X0 is nonzero."""
     N = w.size
@@ -170,9 +170,9 @@ def check_against_stacked_model(M_cl: np.ndarray, X: np.ndarray, p: int) -> None
             raise RuntimeError(f"agent-wise and stacked simulations differ at k = {k}")
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # ANALYSIS
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def sync_error(X: np.ndarray, w: np.ndarray, p: int) -> tuple[np.ndarray, np.ndarray]:
     """Common trajectory alpha(k) = sum_i w_i x_i(k) and errors eps_i(k) = x_i(k) - alpha(k)."""
     alpha = (w @ X) % p                 # shape (k_max + 1, n)
@@ -217,9 +217,9 @@ def worst_case_sync_steps(M_cl: np.ndarray, w: np.ndarray, n: int, p: int) -> in
     return k
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # ONE RUN
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def run(s: System) -> Results:
     """Check, simulate and analyse one system, printing a report; return the results."""
     p, A, B, K = s.p, s.A, s.B, s.K

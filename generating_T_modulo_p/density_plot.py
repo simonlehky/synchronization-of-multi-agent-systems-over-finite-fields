@@ -1,4 +1,4 @@
-# ==============================================================================================
+# ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
 #  File         : density_plot.py
 #  Description  : Densities and cardinalities of the sets of invertible row-stochastic matrices
@@ -7,9 +7,9 @@
 #  Copyright    : (c) 2026 Farnaz Adib Yaghmaie / Linkoping University
 #                 (c) 2026 Simon Lehky / Czech Technical University in Prague
 #  Year         : 2026
-#  Repository   : https://github.com/simonlehky/generating_T_modulo_p
+#  Repository   : https://github.com/simonlehky/synchronization-of-multi-agent-systems-over-finite-fields
 #  License      : Czech Technical University in Prague, Linkoping University,
-# ==============================================================================================
+# ============================================================================================================
 
 """Densities and cardinalities of the matrix sets of generating_T_modulo_p.py over (N, p).
 
@@ -55,9 +55,9 @@ N_LABEL = r"Matrix dimension $N$"
 P_LABEL = r"Field characteristic $p$"
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # VALUES
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def evaluate(quantity: str, N_values: list[int], p_values: list[int]) -> np.ndarray:
     """Values of the quantity on the grid: Z[i, j] for p = p_values[i] and N = N_values[j]."""
     function = QUANTITIES[quantity][0]
@@ -75,9 +75,9 @@ def print_table(quantity: str, N_values: list[int], p_values: list[int], Z: np.n
         print(f"{p:>5} " + " ".join(f"{c:>{width}}" for c in row))
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # PLOTTING
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def sparse_tick_labels(values: list[int]) -> list[str]:
     """Labels for ticks at the given values, left empty where a tick is closer than 1/15 of the
     axis range to the previous label (e.g. p = 3 next to p = 2), so that no labels overlap."""

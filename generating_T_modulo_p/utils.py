@@ -1,4 +1,4 @@
-# ==============================================================================================
+# ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
 #  File         : utils.py
 #  Description  : General tools for generating_T_modulo_p.py and density_plot.py: linear algebra
@@ -7,9 +7,9 @@
 #  Copyright    : (c) 2026 Farnaz Adib Yaghmaie / Linkoping University
 #                 (c) 2026 Simon Lehky / Czech Technical University in Prague
 #  Year         : 2026
-#  Repository   : https://github.com/simonlehky/generating_T_modulo_p
+#  Repository   : https://github.com/simonlehky/synchronization-of-multi-agent-systems-over-finite-fields
 #  License      : Czech Technical University in Prague, Linkoping University,
-# ==============================================================================================
+# ============================================================================================================
 
 """General tools for generating_T_modulo_p.py and density_plot.py (the generation methods
 themselves are in generating_T_modulo_p.py, the plots in density_plot.py).
@@ -41,9 +41,9 @@ import matplotlib
 import numpy as np
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # LINEAR ALGEBRA
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def is_prime(p: int) -> bool:
     return p >= 2 and all(p % q for q in range(2, int(p ** 0.5) + 1))
 
@@ -101,9 +101,9 @@ def det_mod(M: np.ndarray, p: int) -> int:
     return det % p
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # MATRIX CHECKS
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def is_row_stochastic(T: np.ndarray, p: int) -> bool:
     """T 1 = 1 over F_p: every row sums to 1 modulo p."""
     return bool(np.all(T.sum(axis=1) % p == 1))
@@ -119,9 +119,9 @@ def is_identity(T: np.ndarray) -> bool:
     return bool(np.array_equal(T, np.eye(T.shape[0], dtype=T.dtype)))
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # CARDINALITIES
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # Exact sizes of the matrix sets, as Python integers (no overflow); the densities are their
 # ratios, rounded to floats only at the end.
 def card_GL(n: int, p: int) -> int:
@@ -164,9 +164,9 @@ def delta_URS(N: int, p: int) -> float:
     return card_U_RS(N, p) / total if total else 0.0
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # REPORT
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def section(title: str) -> None:
     print(f"\n=== {title} ===")
 
@@ -177,9 +177,9 @@ def print_matrix(name: str, T: np.ndarray) -> None:
     print(np.array2string(T, separator=" "))
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # PLOTTING
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # All text is set in Computer Modern, the LaTeX font, in one of two ways (USE_LATEX in main):
 #   use_latex = True:  every label is typeset by LaTeX itself, exactly as in the paper
 #                      (needs a TeX installation with the cm-super package, which the full

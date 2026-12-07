@@ -1,4 +1,4 @@
-# ==============================================================================================
+# ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
 #  File         : utils.py
 #  Description  : General tools for sync_over_finite_fields.py: loading the systems, linear algebra
@@ -6,9 +6,9 @@
 #  Authors      : Kristian Hengster-Movric, Simon Lehky, Farnaz Adib Yaghmaie
 #  Copyright    : (c) 2026 Simon Lehky / Czech Technical University in Prague
 #  Year         : 2026
-#  Repository   : https://github.com/simonlehky/generating_T_modulo_p
+#  Repository   : https://github.com/simonlehky/synchronization-of-multi-agent-systems-over-finite-fields
 #  License      : Czech Technical University in Prague, Linkoping University,
-# ==============================================================================================
+# ============================================================================================================
 
 """General tools for sync_over_finite_fields.py (the consensus method itself, i.e.
 the network model, the protocol and the analysis, is in that file).
@@ -39,9 +39,9 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # SYSTEMS
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 @dataclass(frozen=True)
 class System:
     """One multi-agent system over F_p (all matrices reduced to entries in {0, ..., p-1})."""
@@ -110,9 +110,9 @@ def load_system(path: Path, name: str, pinning: bool = False) -> System:
     return system_from_dict(name, systems[name], pinning)
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # LINEAR ALGEBRA OVER F_p
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def mat_pow_mod(M: np.ndarray, k: int, p: int) -> np.ndarray:
     """M^k over F_p, reducing after every product so that entries stay in {0, ..., p-1}."""
     R = np.eye(M.shape[0], dtype=int)
@@ -160,9 +160,9 @@ def poly_str(coeffs: list[int], var: str = "λ") -> str:
     return " + ".join(terms) if terms else "0"
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # DATA
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 @dataclass(frozen=True)
 class Results:
     """Everything one run produces: the system, the trajectories and their analysis.
@@ -211,9 +211,9 @@ def load_results(path: Path) -> Results:
     return Results(**values)
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # REPORT
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def state_str(x: np.ndarray, p: int) -> str:
     """Compact state, e.g. [1, 0, 2] -> '102' (comma-separated if p > 10)."""
     return ("" if p <= 10 else ",").join(map(str, x))
@@ -233,9 +233,9 @@ def section(title: str) -> None:
     print(f"\n=== {title} ===")
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # PLOTTING
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # All text is set in Computer Modern, the LaTeX font, in one of two ways (USE_LATEX in main):
 #   use_latex = True:  every label is typeset by LaTeX itself, exactly as in the paper
 #                      (needs a TeX installation with the cm-super package, which the full

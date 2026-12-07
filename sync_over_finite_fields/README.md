@@ -1,6 +1,6 @@
 # Leaderless Synchronization and Pinning Control over Finite Fields
 
-This folder contains a Python simulation of **leaderless synchronization** and **pinning control with a leader** for networks of identical linear agents whose states, inputs and gains take values in a finite field $\mathbb{F}_p$, together with LaTeX notes that describe the model, the conditions and the simulated examples.
+This folder contains a Python simulation of **leaderless synchronization** and **pinning control with a leader** for networks of identical linear agents whose states, inputs and gains take values in a finite field 𝔽<sub><i>p</i></sub>, together with LaTeX notes that describe the model, the conditions and the simulated examples.
 
 The code accompanies the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
 
@@ -50,12 +50,14 @@ All arithmetic is integer arithmetic modulo the prime $p$.
 Each agent $i$ has the dynamics
 
 ```math
-x_i(k+1) = A\,x_i(k) + B\,u_i(k), \qquad x_i(k) \in \mathbb{F}_p^n, \quad u_i(k) \in \mathbb{F}_p^m .
+x_i(k+1) = A\,x_i(k) + B\,u_i(k),
 ```
+
+with the state $x_i(k)$ of $n$ entries and the input $u_i(k)$ of $m$ entries, all in 𝔽<sub><i>p</i></sub>, as are the entries of $A$, $B$ and $K$.
 
 ### Leaderless synchronization
 
-The $N$ agents communicate over a graph with the matrix $`E \in \mathbb{F}_p^{N \times N}`$, where $`e_{ij} \neq 0`$ means that agent $i$ receives the state of agent $j$. Each agent runs
+The $N$ agents communicate over a graph described by the $N \times N$ matrix $E$ with entries in 𝔽<sub><i>p</i></sub>, where $`e_{ij} \neq 0`$ means that agent $i$ receives the state of agent $j$. Each agent runs
 
 ```math
 u_i(k) = -K \Big( x_i(k) - \sum_{j=1}^{N} e_{ij}\, x_j(k) \Big),
@@ -63,7 +65,7 @@ u_i(k) = -K \Big( x_i(k) - \sum_{j=1}^{N} e_{ij}\, x_j(k) \Big),
 
 that is, $u_i(k) = -K \sum_j \ell_{ij} x_j(k)$ with the Laplacian $L = I - E$. The agents synchronize in finitely many steps if
 
-- $E$ is row-stochastic over $\mathbb{F}_p$ with the characteristic polynomial $(\lambda - 1)\lambda^{N-1}$, i.e. the eigenvalues $1, 0, \ldots, 0$,
+- $E$ is row-stochastic over 𝔽<sub><i>p</i></sub> with the characteristic polynomial $(\lambda - 1)\lambda^{N-1}$, i.e. the eigenvalues $1, 0, \ldots, 0$,
 - $A - BK$ is nilpotent, with the nilpotency index $\mu$.
 
 The powers of $E$ then reach $E^k = \mathbf{1} w^\top$ for all $k \geq \nu$, and all agents follow the common trajectory
@@ -105,6 +107,7 @@ sync_over_finite_fields/             # this folder
 ├── fig/                             # figures, <name>_trajectories.pdf and <name>_heatmaps.pdf
 │   └── preview/                     # PNG copies of two figures, for this README
 ├── notes/                           # LaTeX notes: root.tex, root.pdf, doc_parts/, figures/
+├── .gitignore
 └── README.md
 ```
 
@@ -235,7 +238,7 @@ In both figures, a dashed line marks the step from which the agents are synchron
 
 ## Included systems
 
-All systems are over $\mathbb{F}_3$ and are simulated from a random initial state with the seed `1` (`2` for `lls5_2`). The column *this run* refers to that initial state, *worst case* to all initial states.
+All systems are over 𝔽<sub>3</sub> and are simulated from a random initial state with the seed `1` (`2` for `lls5_2`). The column *this run* refers to that initial state, *worst case* to all initial states.
 
 | System | Description | $N$ | $n$ | $\nu$ | $\mu$ | Synchronized from $k$, this run | Worst case | Bound $\nu\mu$ |
 | --- | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |

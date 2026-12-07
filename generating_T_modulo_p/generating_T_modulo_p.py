@@ -1,4 +1,4 @@
-# ==============================================================================================
+# ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
 #  File         : generating_T_modulo_p.py
 #  Description  : Generation of uniformly random invertible row-stochastic matrices T over the
@@ -8,9 +8,9 @@
 #  Copyright    : (c) 2026 Farnaz Adib Yaghmaie / Linkoping University
 #                 (c) 2026 Simon Lehky / Czech Technical University in Prague
 #  Year         : 2026
-#  Repository   : https://github.com/simonlehky/generating_T_modulo_p
+#  Repository   : https://github.com/simonlehky/synchronization-of-multi-agent-systems-over-finite-fields
 #  License      : Czech Technical University in Prague, Linkoping University,
-# ==============================================================================================
+# ============================================================================================================
 
 """Generation of uniformly random invertible row-stochastic matrices T over the finite field F_p.
 
@@ -49,9 +49,9 @@ from utils import (card_G_RS, card_M_RS, card_P, card_U_RS, det_mod, is_identity
 MAX_TRIALS = 10_000  # draws per matrix (or per row of S_{N-1}) before giving up
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # SAMPLING AND REJECTION (SAR)
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def random_row_stochastic(N: int, p: int, rng: np.random.Generator) -> np.ndarray:
     """Uniformly random T in M^RS_{N,p}: the first N-1 entries of every row are uniform in F_p,
     the last one is fixed by the row sum, T_{i,N} = 1 - sum_{j<N} T_{i,j}."""
@@ -76,9 +76,9 @@ def sampling_and_rejection(N: int, p: int, rng: np.random.Generator,
     raise RuntimeError(f"SAR: no matrix accepted in {MAX_TRIALS} trials")
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # INVERTIBLE BLOCK (IB)
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def random_invertible(n: int, p: int, rng: np.random.Generator) -> np.ndarray:
     """Uniformly random matrix in GL_{n,p}, built row by row: row i is drawn uniformly until it is
     linearly independent of rows 1, ..., i-1, i.e. until the rank grows to i."""
@@ -128,9 +128,9 @@ def invertible_block(N: int, p: int, rng: np.random.Generator,
     raise RuntimeError(f"IB: only permutation matrices in {MAX_TRIALS} trials")
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # TRIANGULAR FORM (UT, LT)
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def upper_triangular(N: int, p: int, rng: np.random.Generator,
                      exclude_permutations: bool = True) -> tuple[np.ndarray, int]:
     """Upper triangular T uniform in U^RS_{N,p} (with I_N if permutations are not excluded) and
@@ -162,9 +162,9 @@ def lower_triangular(N: int, p: int, rng: np.random.Generator,
     return T[::-1, ::-1].copy(), trials
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # METHODS AND TARGET SETS
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 METHODS = {"SAR": sampling_and_rejection, "IB": invertible_block,
            "UT": upper_triangular, "LT": lower_triangular}
 METHOD_NAMES = {"SAR": "sampling and rejection", "IB": "invertible block",
@@ -187,9 +187,9 @@ def target_set(method: str, N: int, p: int, exclude_permutations: bool) -> tuple
     return name, size, drawn_from
 
 
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 # ONE RUN
-# ---------------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------------------- #
 def run(method: str, N: int, p: int, num_samples: int, seed: int,
         exclude_permutations: bool) -> Counter:
     """Generate num_samples matrices with the given method, check them and print a report;

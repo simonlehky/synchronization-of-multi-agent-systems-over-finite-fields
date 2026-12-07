@@ -1,6 +1,6 @@
 # Generating Invertible Row-Stochastic Matrices over Finite Fields
 
-This folder contains Python implementations of methods that generate **uniformly random invertible row-stochastic matrices** $T$ over a finite field $\mathbb{F}_p$, together with plots of the densities and cardinalities of the matrix sets involved.
+This folder contains Python implementations of methods that generate **uniformly random invertible row-stochastic matrices** $T$ over a finite field 𝔽<sub><i>p</i></sub>, together with plots of the densities and cardinalities of the matrix sets involved.
 
 The code accompanies the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
 
@@ -28,7 +28,7 @@ Farnaz Adib Yaghmaie, *Linköping University, Sweden*
 
 ## Overview
 
-A matrix $T \in \mathbb{F}_p^{N \times N}$ is **row-stochastic** if every row sums to $1$ modulo $p$, i.e. $T\mathbf{1} = \mathbf{1}$. In the paper, the graphs on which the agents synchronize are described by admissible graph matrices $E$: row-stochastic, with the eigenvalues $1, 0, \ldots, 0$. If $T$ is invertible and row-stochastic, the similarity transformation
+An $N \times N$ matrix $T$ over 𝔽<sub><i>p</i></sub> is **row-stochastic** if every row sums to $1$ modulo $p$, i.e. $T\mathbf{1} = \mathbf{1}$. In the paper, the graphs on which the agents synchronize are described by admissible graph matrices $E$: row-stochastic, with the eigenvalues $1, 0, \ldots, 0$. If $T$ is invertible and row-stochastic, the similarity transformation
 
 ```math
 E' = T^{-1} E\, T
@@ -70,7 +70,7 @@ The invertible block method builds
 S = \begin{bmatrix} S_{N-1} & \mathbf{0} \\ c^\top & 1 \end{bmatrix}, \qquad Q = \begin{bmatrix} I_{N-1} & \mathbf{1} \\ \mathbf{0}^\top & 1 \end{bmatrix}, \qquad T = Q S Q^{-1},
 ```
 
-with $`S_{N-1}`$ uniform among the invertible $(N-1) \times (N-1)$ matrices, built row by row from rows linearly independent of the previous ones, and $c$ uniform in $`\mathbb{F}_p^{N-1}`$. As $S$ fixes $`\mathbf{e}_N`$ and $`Q\mathbf{e}_N = \mathbf{1}`$, $T$ is row-stochastic, and the map $S \mapsto Q S Q^{-1}$ is a bijection onto $`G^{RS}_{N,p}`$, which gives its size in the table above.
+with $`S_{N-1}`$ uniform among the invertible $(N-1) \times (N-1)$ matrices, built row by row from rows linearly independent of the previous ones, and $c$ a uniformly random vector of $N-1$ entries in 𝔽<sub><i>p</i></sub>. As $S$ fixes $`\mathbf{e}_N`$ and $`Q\mathbf{e}_N = \mathbf{1}`$, $T$ is row-stochastic, and the map $S \mapsto Q S Q^{-1}$ is a bijection onto $`G^{RS}_{N,p}`$, which gives its size in the table above.
 
 SAR and UT follow the algorithms of the same names in the paper, and IB its construction of $`G^{RS}_{N,p}`$ through $Q$. With `EXCLUDE_PERMUTATIONS = False`, the methods also return permutation matrices: SAR and IB then sample all of $`G^{RS}_{N,p}`$, and UT and LT include $`I_N`$.
 
@@ -84,6 +84,7 @@ generating_T_modulo_p/              # this folder
 ├── fig/                            # figures, <quantity>_Np.pdf, <quantity>_N.pdf and <quantity>_p.pdf
 │   └── preview/                    # PNG copy of one figure, for this README
 ├── requirements.txt
+├── .gitignore
 └── README.md
 sync_over_finite_fields/            # the other folder of the repository
 ```
@@ -162,7 +163,7 @@ N_VALUES = list(range(2, 10))                # N for the densities
 P_VALUES = [2, 3, 5, 7, 11, 13, 17, 19]      # p for the densities
 N_VALUES_CARD = [2, 3]                       # N for the cardinality
 P_VALUES_CARD = [2, 3, 5, 7]                 # p for the cardinality
-SHOW = False                                 # True: also show the figures in windows
+SHOW = True                                  # True: also show the figures in windows
 USE_LATEX = False                            # True: text typeset by LaTeX
 ```
 
