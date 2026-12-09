@@ -52,7 +52,7 @@ A run takes its graphs from one of two sources (`GRAPHS`, see [Usage](#usage)):
 
 Every graph is checked to be admissible and to be $T^{-1} E_0 T$ for its matrix $T$, then printed and drawn. All arithmetic is integer arithmetic modulo the prime $p$.
 
-The matrices $T$ themselves, with more methods and the densities and cardinalities of their sets, are the subject of the folder [`generating_T_modulo_p`](../generating_T_modulo_p).
+The matrices $T$ themselves, with more methods and the densities and cardinalities of their sets, are the subject of the folder [`generate_T_modulo_p`](../generate_T_modulo_p).
 
 ## Methods
 
@@ -90,7 +90,7 @@ Nothing in the drawing is fixed for particular graphs: the weights are placed an
 ## Folder structure
 
 ```
-generating_graph_topologies/          # this folder
+generate_graph_topologies/            # this folder
 ├── generating_graph_topologies.py    # seed graph, the methods SAR, UT, UBT and the run; settings at the bottom
 ├── paper_topologies.yaml             # the sample graphs of the Automatica paper
 ├── utils.py                          # general tools: linear algebra over F_p, checks, set sizes, report, graph drawing
@@ -99,7 +99,7 @@ generating_graph_topologies/          # this folder
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-generating_T_modulo_p/                # invertible row-stochastic matrices T over F_p
+generate_T_modulo_p/                  # invertible row-stochastic matrices T over F_p
 sync_over_finite_fields/              # synchronization and pinning control over F_p
 ```
 
@@ -150,11 +150,11 @@ The sample graphs are in `paper_topologies.yaml`, as the systems of the synchron
 Then run
 
 ```bash
-cd generating_graph_topologies
+cd generate_graph_topologies
 python generating_graph_topologies.py
 ```
 
-The script writes to `fig/` relative to its own location, so it can also be started from the repository root as `python generating_graph_topologies/generating_graph_topologies.py`.
+The script writes to `fig/` relative to its own location, so it can also be started from the repository root as `python generate_graph_topologies/generating_graph_topologies.py`.
 
 The run prints the seed graph matrix and, for every method, the size of the set it samples from, every matrix $T$ next to its graph matrix $E = T^{-1} E_0 T$ with the results of the checks, and a summary. A failed check stops the run. For SAR with the settings above:
 

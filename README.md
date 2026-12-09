@@ -27,16 +27,16 @@ The graphs that guarantee synchronization are described by admissible graph matr
 | Folder | What it does |
 | --- | --- |
 | [`sync_over_finite_fields`](sync_over_finite_fields) | Simulates leaderless synchronization and pinning control: checks the synchronization conditions, simulates the network, finds the step from which the agents agree and the worst case over all initial states, and plots the results. Includes LaTeX notes with the model and the examples. |
-| [`generating_T_modulo_p`](generating_T_modulo_p) | Generates uniformly random invertible row-stochastic matrices $T$ over 𝔽<sub><i>p</i></sub>, which transform admissible graph matrices into further admissible ones, by sampling and rejection, an invertible block construction and triangular forms. Plots how the densities and cardinalities of these matrix sets depend on $N$ and $p$. |
-| [`generating_graph_topologies`](generating_graph_topologies) | Generates admissible graph topologies $T^{-1} E_0 T$ from a seed graph matrix $E_0$ with matrices $T$ from sampling and rejection, the upper triangular form and the upper block-triangular form, keeps only graphs that differ by more than a relabeling of the agents, checks them and draws them as the figures of the paper. |
+| [`generate_T_modulo_p`](generate_T_modulo_p) | Generates uniformly random invertible row-stochastic matrices $T$ over 𝔽<sub><i>p</i></sub>, which transform admissible graph matrices into further admissible ones, by sampling and rejection, an invertible block construction and triangular forms. Plots how the densities and cardinalities of these matrix sets depend on $N$ and $p$. |
+| [`generate_graph_topologies`](generate_graph_topologies) | Generates admissible graph topologies $T^{-1} E_0 T$ from a seed graph matrix $E_0$ with matrices $T$ from sampling and rejection, the upper triangular form and the upper block-triangular form, keeps only graphs that differ by more than a relabeling of the agents, checks them and draws them as the figures of the paper. |
 
 Each folder has its own README with the method, the settings and the results.
 
 ```
 synchronization-of-multi-agent-systems-over-finite-fields/
 ├── sync_over_finite_fields/        # synchronization and pinning control over F_p
-├── generating_T_modulo_p/          # invertible row-stochastic matrices T over F_p
-├── generating_graph_topologies/    # admissible graph topologies T^-1 E_0 T and their figures
+├── generate_T_modulo_p/            # invertible row-stochastic matrices T over F_p
+├── generate_graph_topologies/      # admissible graph topologies T^-1 E_0 T and their figures
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -56,8 +56,8 @@ Each script has its settings at the bottom and runs on its own, for example
 
 ```bash
 python sync_over_finite_fields/sync_over_finite_fields.py
-python generating_T_modulo_p/generating_T_modulo_p.py
-python generating_graph_topologies/generating_graph_topologies.py
+python generate_T_modulo_p/generating_T_modulo_p.py
+python generate_graph_topologies/generating_graph_topologies.py
 ```
 
 ## Citation

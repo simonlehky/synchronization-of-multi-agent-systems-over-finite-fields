@@ -97,8 +97,8 @@ The derivations and all details are in the [notes](notes/root.pdf).
 ## Folder structure
 
 ```
-generating_graph_topologies/         # admissible graph topologies and their figures
-generating_T_modulo_p/               # invertible row-stochastic matrices T over F_p
+generate_graph_topologies/           # admissible graph topologies and their figures
+generate_T_modulo_p/                 # invertible row-stochastic matrices T over F_p
 sync_over_finite_fields/             # this folder
 ├── sync_over_finite_fields.py       # the method: network model, simulation, analysis; settings at the bottom
 ├── utils.py                         # general tools: YAML loading, linear algebra over F_p, data, report, plots

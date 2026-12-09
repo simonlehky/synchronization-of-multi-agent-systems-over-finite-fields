@@ -36,7 +36,7 @@ E' = T^{-1} E\, T
 
 keeps both properties, so $E'$ is admissible too. Starting from a few seed matrices, such transformations generate all admissible graph matrices. A permutation matrix $T$ only relabels the nodes, so the permutation matrices are excluded.
 
-This folder provides four methods that generate such matrices $T$ uniformly at random. It also provides plots of how likely a random row-stochastic matrix is to be usable and how many triangular matrices exist. All arithmetic is integer arithmetic modulo the prime $p$. The graphs that such matrices generate are drawn in the folder [`generating_graph_topologies`](../generating_graph_topologies).
+This folder provides four methods that generate such matrices $T$ uniformly at random. It also provides plots of how likely a random row-stochastic matrix is to be usable and how many triangular matrices exist. All arithmetic is integer arithmetic modulo the prime $p$. The graphs that such matrices generate are drawn in the folder [`generate_graph_topologies`](../generate_graph_topologies).
 
 ## Matrix sets
 
@@ -77,8 +77,8 @@ SAR and UT follow the algorithms of the same names in the paper, and IB its cons
 ## Folder structure
 
 ```
-generating_graph_topologies/        # admissible graph topologies generated with such matrices T
-generating_T_modulo_p/              # this folder
+generate_graph_topologies/          # admissible graph topologies generated with such matrices T
+generate_T_modulo_p/                # this folder
 ├── generating_T_modulo_p.py        # the methods SAR, IB, UT, LT and their checks; settings at the bottom
 ├── density_plot.py                 # densities and cardinalities over N and p; settings at the bottom
 ├── utils.py                        # general tools: linear algebra over F_p, set sizes, report, plot style
@@ -108,7 +108,7 @@ All paths below are relative to this folder.
 Both scripts have their settings at the bottom and are run from this folder:
 
 ```bash
-cd generating_T_modulo_p
+cd generate_T_modulo_p
 python generating_T_modulo_p.py
 python density_plot.py
 ```
