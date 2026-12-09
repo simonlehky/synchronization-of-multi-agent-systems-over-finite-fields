@@ -268,9 +268,28 @@ If you use this code, please cite the paper
 
 K. Hengster-Movrić, Š. Lehký and F. Adib Yaghmaie, "Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies," *65th IEEE Conference on Decision and Control (CDC)*, Honolulu, Hawaii, USA, December 2026.
 
+```bibtex
+@inproceedings{hengster2026cdc,
+  author    = {Hengster-Movri{\'c}, Kristian and Lehk{\'y}, {\v{S}}imon and Adib Yaghmaie, Farnaz},
+  title     = {Consensus and Synchronization of Multi-agent Systems over Finite Fields -- Graph Topologies},
+  booktitle = {65th IEEE Conference on Decision and Control (CDC)},
+  address   = {Honolulu, Hawaii, USA},
+  year      = {2026}
+}
+```
+
 The extended version of the paper is submitted to *Automatica*:
 
 K. Hengster-Movrić, Š. Lehký and F. Adib Yaghmaie, "Consensus and Synchronization of Multi-agent Systems over Finite Fields," submitted to *Automatica*, 2026.
+
+```bibtex
+@unpublished{hengster2026automatica,
+  author = {Hengster-Movri{\'c}, Kristian and Lehk{\'y}, {\v{S}}imon and Adib Yaghmaie, Farnaz},
+  title  = {Consensus and Synchronization of Multi-agent Systems over Finite Fields},
+  note   = {Submitted to Automatica},
+  year   = {2026}
+}
+```
 
 ## License
 
