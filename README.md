@@ -56,8 +56,8 @@ Each script has its settings at the bottom and runs on its own, for example
 
 ```bash
 python sync_over_finite_fields/sync_over_finite_fields.py
-python generate_T_modulo_p/generating_T_modulo_p.py
-python generate_graph_topologies/generating_graph_topologies.py
+python generate_T_modulo_p/generate_T_modulo_p.py
+python generate_graph_topologies/generate_graph_topologies.py
 ```
 
 ## Citation

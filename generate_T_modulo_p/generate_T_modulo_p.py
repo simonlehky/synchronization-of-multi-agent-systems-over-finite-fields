@@ -1,6 +1,6 @@
 # ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
-#  File         : generating_T_modulo_p.py
+#  File         : generate_T_modulo_p.py
 #  Description  : Generation of uniformly random invertible row-stochastic matrices T over the
 #                 finite field F_p by sampling and rejection, the invertible block method and the
 #                 triangular form; checks the generated matrices and counts the distinct ones.

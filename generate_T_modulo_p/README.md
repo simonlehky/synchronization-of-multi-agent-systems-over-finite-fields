@@ -79,8 +79,8 @@ SAR and UT follow the algorithms of the same names in the paper, and IB its cons
 ```
 generate_graph_topologies/          # admissible graph topologies generated with such matrices T
 generate_T_modulo_p/                # this folder
-├── generating_T_modulo_p.py        # the methods SAR, IB, UT, LT and their checks; settings at the bottom
-├── density_plot.py                 # densities and cardinalities over N and p; settings at the bottom
+├── generate_T_modulo_p.py          # the methods SAR, IB, UT, LT and their checks; settings at the bottom
+├── plot_density.py                 # densities and cardinalities over N and p; settings at the bottom
 ├── utils.py                        # general tools: linear algebra over F_p, set sizes, report, plot style
 ├── fig/                            # figures, <quantity>_Np.pdf, <quantity>_N.pdf and <quantity>_p.pdf
 │   └── preview/                    # PNG copy of one figure, for this README
@@ -101,7 +101,7 @@ All paths below are relative to this folder.
   pip install -r requirements.txt
   ```
 
-- *Optional:* a LaTeX installation with the `cm-super` package (included in the full TeX Live and MacTeX) to typeset the text in the figures with LaTeX (`USE_LATEX = True` in `density_plot.py`). Without it, Matplotlib uses its own copy of Computer Modern, and the figures look almost the same.
+- *Optional:* a LaTeX installation with the `cm-super` package (included in the full TeX Live and MacTeX) to typeset the text in the figures with LaTeX (`USE_LATEX = True` in `plot_density.py`). Without it, Matplotlib uses its own copy of Computer Modern, and the figures look almost the same.
 
 ## Usage
 
@@ -109,8 +109,8 @@ Both scripts have their settings at the bottom and are run from this folder:
 
 ```bash
 cd generate_T_modulo_p
-python generating_T_modulo_p.py
-python density_plot.py
+python generate_T_modulo_p.py
+python plot_density.py
 ```
 
 ### Generating matrices
@@ -150,7 +150,7 @@ To use a method in your own code, import it. Each method returns the matrix and 
 
 ```python
 import numpy as np
-from generating_T_modulo_p import sampling_and_rejection
+from generate_T_modulo_p import sampling_and_rejection
 
 rng = np.random.default_rng(1)
 T, trials = sampling_and_rejection(N=4, p=5, rng=rng)

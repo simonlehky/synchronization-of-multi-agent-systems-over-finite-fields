@@ -1,6 +1,6 @@
 # ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
-#  File         : density_plot.py
+#  File         : plot_density.py
 #  Description  : Densities and cardinalities of the sets of invertible row-stochastic matrices
 #                 over F_p for various matrix dimensions N and field characteristics p.
 #  Authors      : Kristian Hengster-Movric, Simon Lehky, Farnaz Adib Yaghmaie
@@ -11,7 +11,7 @@
 #  License      : BSD-3-Clause, see LICENSE in the repository root
 # ============================================================================================================
 
-"""Densities and cardinalities of the matrix sets of generating_T_modulo_p.py over (N, p).
+"""Densities and cardinalities of the matrix sets of generate_T_modulo_p.py over (N, p).
 
 Quantities (QUANTITIES at the bottom of this file), all exact formulas from the paper:
     delta_RS   probability that one SAR trial succeeds, i.e. that a uniformly random row-stochastic

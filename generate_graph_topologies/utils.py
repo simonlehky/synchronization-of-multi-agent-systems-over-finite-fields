@@ -1,7 +1,7 @@
 # ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
 #  File         : utils.py
-#  Description  : General tools for generating_graph_topologies.py: linear algebra over F_p, matrix
+#  Description  : General tools for generate_graph_topologies.py: linear algebra over F_p, matrix
 #                 checks, sizes of the matrix sets, printed report, plot style and graph drawing.
 #  Authors      : Kristian Hengster-Movric, Simon Lehky, Farnaz Adib Yaghmaie
 #  Copyright    : (c) 2026 Farnaz Adib Yaghmaie / Linkoping University
@@ -11,7 +11,7 @@
 #  License      : BSD-3-Clause, see LICENSE in the repository root
 # ============================================================================================================
 
-"""General tools for generating_graph_topologies.py (the generation methods themselves are there).
+"""General tools for generate_graph_topologies.py (the generation methods themselves are there).
 
 Sections:
     SAMPLE GRAPHS    loading the sample graphs of the paper from paper_topologies.yaml

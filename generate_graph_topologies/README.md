@@ -91,7 +91,7 @@ Nothing in the drawing is fixed for particular graphs: the weights are placed an
 
 ```
 generate_graph_topologies/            # this folder
-├── generating_graph_topologies.py    # seed graph, the methods SAR, UT, UBT and the run; settings at the bottom
+├── generate_graph_topologies.py      # seed graph, the methods SAR, UT, UBT and the run; settings at the bottom
 ├── paper_topologies.yaml             # the sample graphs of the Automatica paper
 ├── utils.py                          # general tools: linear algebra over F_p, checks, set sizes, report, graph drawing
 ├── fig/                              # figures: topologies_sar.pdf, topologies_ut.pdf, topologies_ubt.pdf
@@ -120,7 +120,7 @@ The graphs are drawn with Matplotlib alone, at fixed positions of the agents, so
 
 ## Usage
 
-The settings are at the bottom of `generating_graph_topologies.py`:
+The settings are at the bottom of `generate_graph_topologies.py`:
 
 ```python
 METHODS_TO_RUN = ["SAR", "UT", "UBT"]  # one figure per method
@@ -151,10 +151,10 @@ Then run
 
 ```bash
 cd generate_graph_topologies
-python generating_graph_topologies.py
+python generate_graph_topologies.py
 ```
 
-The script writes to `fig/` relative to its own location, so it can also be started from the repository root as `python generate_graph_topologies/generating_graph_topologies.py`.
+The script writes to `fig/` relative to its own location, so it can also be started from the repository root as `python generate_graph_topologies/generate_graph_topologies.py`.
 
 The run prints the seed graph matrix and, for every method, the size of the set it samples from, every matrix $T$ next to its graph matrix $E = T^{-1} E_0 T$ with the results of the checks, and a summary. A failed check stops the run. For SAR with the settings above:
 
@@ -183,7 +183,7 @@ To use a method in your own code, import it. Each method returns one matrix $T$:
 
 ```python
 import numpy as np
-from generating_graph_topologies import seed_matrix, transform, upper_block_triangular
+from generate_graph_topologies import seed_matrix, transform, upper_block_triangular
 
 rng = np.random.default_rng(1)
 T = upper_block_triangular(N=4, p=3, k=2, rng=rng)

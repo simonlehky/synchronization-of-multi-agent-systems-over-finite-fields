@@ -1,7 +1,7 @@
 # ============================================================================================================
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
 #  File         : utils.py
-#  Description  : General tools for generating_T_modulo_p.py and density_plot.py: linear algebra
+#  Description  : General tools for generate_T_modulo_p.py and plot_density.py: linear algebra
 #                 over F_p, matrix checks, sizes of the matrix sets, printed report, plot style.
 #  Authors      : Kristian Hengster-Movric, Simon Lehky, Farnaz Adib Yaghmaie
 #  Copyright    : (c) 2026 Farnaz Adib Yaghmaie / Linkoping University
@@ -11,8 +11,8 @@
 #  License      : BSD-3-Clause, see LICENSE in the repository root
 # ============================================================================================================
 
-"""General tools for generating_T_modulo_p.py and density_plot.py (the generation methods
-themselves are in generating_T_modulo_p.py, the plots in density_plot.py).
+"""General tools for generate_T_modulo_p.py and plot_density.py (the generation methods
+themselves are in generate_T_modulo_p.py, the plots in plot_density.py).
 
 Sections:
     LINEAR ALGEBRA   modular inverse, rank and determinant over F_p

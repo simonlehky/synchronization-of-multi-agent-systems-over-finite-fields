@@ -2,7 +2,7 @@
 #  Project      : CONSENSUS AND SYNCHRONIZATION OF MULTI-AGENT SYSTEMS OVER FINITE FIELDS
 #  File         : paper_topologies.yaml
 #  Description  : Sample graph matrices of the extended version of the paper, submitted to Automatica,
-#                 drawn by generating_graph_topologies.py with GRAPHS = "paper".
+#                 drawn by generate_graph_topologies.py with GRAPHS = "paper".
 #  Authors      : Kristian Hengster-Movric, Simon Lehky, Farnaz Adib Yaghmaie
 #  Copyright    : (c) 2026 Farnaz Adib Yaghmaie / Linkoping University
 #                 (c) 2026 Simon Lehky / Czech Technical University in Prague
