@@ -2,7 +2,7 @@
 
 This folder contains a Python simulation of **leaderless synchronization** and **pinning control with a leader** for networks of identical linear agents whose states, inputs and gains take values in a finite field 𝔽<sub><i>p</i></sub>, together with LaTeX notes that describe the model, the conditions and the simulated examples.
 
-The code accompanies the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* (see [Citation](#citation)).
+The code accompanies the IEEE CDC 2026 paper *Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies* and is part of its extended version, submitted to *Automatica* (see [Citation](#citation)).
 
 **Authors:**\
 Kristian Hengster-Movrić, *Czech Technical University in Prague, Czech Republic*\
@@ -97,7 +97,8 @@ The derivations and all details are in the [notes](notes/root.pdf).
 ## Folder structure
 
 ```
-generating_T_modulo_p/               # the other folder of the repository
+generating_graph_topologies/         # admissible graph topologies and their figures
+generating_T_modulo_p/               # invertible row-stochastic matrices T over F_p
 sync_over_finite_fields/             # this folder
 ├── sync_over_finite_fields.py       # the method: network model, simulation, analysis; settings at the bottom
 ├── utils.py                         # general tools: YAML loading, linear algebra over F_p, data, report, plots
@@ -266,6 +267,10 @@ To rebuild the PDF, run `pdflatex root.tex` twice in `notes/`. The figures in `n
 If you use this code, please cite the paper
 
 K. Hengster-Movrić, Š. Lehký and F. Adib Yaghmaie, "Consensus and Synchronization of Multi-agent Systems over Finite Fields – Graph Topologies," *65th IEEE Conference on Decision and Control (CDC)*, Honolulu, Hawaii, USA, December 2026.
+
+The extended version of the paper is submitted to *Automatica*:
+
+K. Hengster-Movrić, Š. Lehký and F. Adib Yaghmaie, "Consensus and Synchronization of Multi-agent Systems over Finite Fields," submitted to *Automatica*, 2026.
 
 ## License
 

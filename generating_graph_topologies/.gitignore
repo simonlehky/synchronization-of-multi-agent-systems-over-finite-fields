@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------------------------- #
+# PYTHON
+# ---------------------------------------------------------------------------------------------- #
+# bytecode, created automatically when a module is imported
+__pycache__/
+*.py[cod]
+
+# virtual environments
+.venv/
+venv/
+env/
+
+# tool caches and packaging
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# ---------------------------------------------------------------------------------------------- #
+# LATEX
+# ---------------------------------------------------------------------------------------------- #
+# build files of pdflatex and latexmk (the compiled PDF and the figures are kept)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.dvi
+*.xdv
+
+# bibliography (BibTeX, biber)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# beamer
+*.nav
+*.snm
+*.vrb
+
+# ---------------------------------------------------------------------------------------------- #
+# EDITORS AND OPERATING SYSTEMS
+# ---------------------------------------------------------------------------------------------- #
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
